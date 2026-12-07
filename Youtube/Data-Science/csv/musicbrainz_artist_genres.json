@@ -1,0 +1,587 @@
+{
+  "trivium": [
+    "metalcore",
+    "thrash metal",
+    "heavy metal",
+    "melodic metalcore",
+    "progressive metal"
+  ],
+  "spite": [
+    "deathcore",
+    "black metal",
+    "beatdown hardcore",
+    "metal",
+    "hardcore"
+  ],
+  "psycroptic": [
+    "technical death metal",
+    "metal"
+  ],
+  "khemmis": [
+    "doom metal",
+    "heavy metal"
+  ],
+  "children of bodom": [
+    "melodic death metal",
+    "death metal",
+    "metal",
+    "finnish",
+    "heavy metal",
+    "thrash metal"
+  ],
+  "avoid": [
+    "drone",
+    "krautrock",
+    "rock",
+    "new zealand"
+  ],
+  "dry kill logic": [
+    "nu metal",
+    "alternative metal",
+    "groove metal",
+    "metal",
+    "metalcore"
+  ],
+  "our mirage": [
+    "metalcore",
+    "post-hardcore",
+    "melodic hardcore",
+    "alternative rock"
+  ],
+  "after the burial": [
+    "deathcore",
+    "metalcore",
+    "progressive metal",
+    "djent"
+  ],
+  "like moths to flames": [
+    "metalcore",
+    "post-hardcore",
+    "progressive metalcore",
+    "screamo",
+    "hardcore"
+  ],
+  "system of a down": [
+    "alternative metal",
+    "alternative rock",
+    "nu metal",
+    "heavy metal",
+    "hard rock"
+  ],
+  "no silence": [
+    "alternative metal",
+    "metalcore",
+    "nu metal",
+    "alternative rock"
+  ],
+  "half me": [
+    "metalcore",
+    "industrial metal",
+    "progressive metalcore"
+  ],
+  "axty": [
+    "metalcore"
+  ],
+  "ill ni\u00f1o": [
+    "nu metal",
+    "metal",
+    "metalcore",
+    "rock"
+  ],
+  "fleshgod apocalypse": [
+    "symphonic metal",
+    "death metal",
+    "symphonic death metal",
+    "technical death metal"
+  ],
+  "breakdown of sanity": [
+    "metalcore",
+    "deathcore",
+    "melodic metalcore"
+  ],
+  "fit for an autopsy": [
+    "deathcore",
+    "death metal",
+    "deathgrind",
+    "united states"
+  ],
+  "entheos": [
+    "technical death metal",
+    "death metal",
+    "progressive metal",
+    "progressive death metal"
+  ],
+  "whitechapel": [
+    "deathcore",
+    "metal",
+    "alternative metal"
+  ],
+  "showing teeth": [
+    "metalcore",
+    "deathcore",
+    "metal",
+    "screamo"
+  ],
+  "swallow the sun": [
+    "doom metal",
+    "death-doom metal",
+    "metal"
+  ],
+  "marianas rest": [
+    "doom metal",
+    "melodic death metal"
+  ],
+  "high on fire": [
+    "sludge metal",
+    "stoner metal",
+    "heavy metal",
+    "doom metal"
+  ],
+  "hollow front": [
+    "metal",
+    "metalcore"
+  ],
+  "suicide silence": [
+    "deathcore",
+    "metalcore",
+    "american"
+  ],
+  "gore.": [
+    "barber beats",
+    "chillwave",
+    "downtempo",
+    "experimental",
+    "lounge",
+    "chillhop",
+    "vaporwave"
+  ],
+  "mudvayne": [
+    "nu metal",
+    "alternative metal"
+  ],
+  "insomnium": [
+    "melodic death metal",
+    "death metal",
+    "metal",
+    "neofolk"
+  ],
+  "endless array": [
+    "alternative metal",
+    "progressive metal",
+    "metalcore"
+  ],
+  "hillhaven": [
+    "melodic metalcore",
+    "hard rock"
+  ],
+  "starset": [
+    "electronic rock",
+    "alternative rock",
+    "rock"
+  ],
+  "allt": [
+    "progressive metalcore",
+    "metalcore",
+    "djent",
+    "progressive metal",
+    "thall"
+  ],
+  "threat signal": [
+    "melodic death metal",
+    "metalcore",
+    "groove metal",
+    "industrial metal",
+    "progressive metal"
+  ],
+  "my enemies & i": [
+    "metalcore",
+    "nu metal"
+  ],
+  "orbit culture": [
+    "melodic death metal",
+    "groove metal",
+    "death metal"
+  ],
+  "monuments": [
+    "metalcore",
+    "progressive metalcore",
+    "djent",
+    "progressive metal"
+  ],
+  "the dillinger escape plan": [
+    "mathcore",
+    "metal",
+    "hardcore"
+  ],
+  "wurkt": [
+    "nu metal",
+    "alternative metal"
+  ],
+  "misery signals": [
+    "melodic metalcore",
+    "mathcore",
+    "melodic hardcore",
+    "metalcore",
+    "hardcore"
+  ],
+  "thy art is murder": [
+    "deathcore",
+    "technical deathcore"
+  ],
+  "amon amarth": [
+    "melodic death metal",
+    "death metal",
+    "metal",
+    "viking metal",
+    "sweden"
+  ],
+  "nightwish": [
+    "symphonic metal",
+    "power metal",
+    "metal",
+    "finnish"
+  ],
+  "shadow of intent": [
+    "deathcore",
+    "symphonic deathcore",
+    "technical deathcore"
+  ],
+  "sylosis": [
+    "thrash metal",
+    "death metal",
+    "progressive metal",
+    "metalcore"
+  ],
+  "capture the crown": [
+    "metalcore",
+    "post-hardcore",
+    "electronicore"
+  ],
+  "dark tranquillity": [
+    "melodic death metal",
+    "gothenburg metal",
+    "metal",
+    "death metal"
+  ],
+  "soilwork": [
+    "melodic death metal",
+    "death metal",
+    "metal"
+  ],
+  "scar symmetry": [
+    "melodic death metal",
+    "groove metal",
+    "metal"
+  ],
+  "architects": [
+    "metalcore",
+    "metal",
+    "alternative metal",
+    "mathcore",
+    "post-hardcore",
+    "progressive metal"
+  ],
+  "annisokay": [
+    "metalcore",
+    "emo",
+    "post-hardcore"
+  ],
+  "bury tomorrow": [
+    "metalcore",
+    "melodic metalcore"
+  ],
+  "kill the lights": [
+    "alternative metal",
+    "melodic metalcore",
+    "metal",
+    "metalcore"
+  ],
+  "parasite inc.": [
+    "melodic death metal"
+  ],
+  "the halo effect": [
+    "melodic death metal",
+    "death metal",
+    "metal"
+  ],
+  "elwood stray": [
+    "metalcore",
+    "post-hardcore",
+    "alternative metal"
+  ],
+  "bloodred hourglass": [
+    "melodic death metal",
+    "thrash metal",
+    "metal"
+  ],
+  "polaris": [
+    "metalcore",
+    "alternative metal"
+  ],
+  "decapitated": [
+    "death metal",
+    "technical death metal",
+    "metal"
+  ],
+  "invent animate": [
+    "metalcore",
+    "progressive metal",
+    "djent",
+    "progressive metalcore"
+  ],
+  "silent planet": [
+    "progressive metalcore",
+    "djent",
+    "melodic metalcore",
+    "metal",
+    "metalcore",
+    "post-hardcore",
+    "christian metalcore"
+  ],
+  "the ghost inside": [
+    "melodic metalcore",
+    "melodic hardcore",
+    "metalcore",
+    "post-hardcore",
+    "hardcore"
+  ],
+  "paleface swiss": [
+    "beatdown hardcore",
+    "deathcore",
+    "slamming deathcore"
+  ],
+  "devildriver": [
+    "groove metal",
+    "heavy metal",
+    "metal",
+    "metalcore"
+  ],
+  "heaven shall burn": [
+    "melodic death metal",
+    "deathcore",
+    "death metal",
+    "metalcore",
+    "hardcore",
+    "vegan"
+  ],
+  "parkway drive": [
+    "metalcore",
+    "melodic metalcore",
+    "hardcore"
+  ],
+  "lamb of god": [
+    "metalcore",
+    "groove metal",
+    "metal",
+    "american"
+  ],
+  "bleed from within": [
+    "melodic metalcore",
+    "deathcore",
+    "melodic death metal",
+    "metalcore"
+  ],
+  "wage war": [
+    "metalcore",
+    "melodic metalcore",
+    "post-hardcore",
+    "hardcore"
+  ],
+  "silent theory": [
+    "alternative rock",
+    "hard rock",
+    "nu metal",
+    "rock"
+  ],
+  "august burns red": [
+    "metalcore",
+    "melodic metalcore",
+    "christian hardcore",
+    "heavy metal",
+    "mathcore",
+    "metal"
+  ],
+  "erra": [
+    "metalcore",
+    "progressive metal",
+    "djent",
+    "melodic metalcore",
+    "post-hardcore",
+    "metal",
+    "technical metalcore"
+  ],
+  "periphery": [
+    "progressive metal",
+    "djent",
+    "metalcore",
+    "alternative metal",
+    "progressive metalcore"
+  ],
+  "motionless in white": [
+    "metalcore",
+    "industrial metal",
+    "gothic metal",
+    "alternative metal",
+    "metal",
+    "post-hardcore",
+    "electronic",
+    "emocore",
+    "screamo",
+    "hardcore"
+  ],
+  "thrown": [
+    "beatdown hardcore",
+    "metalcore",
+    "hardcore",
+    "nu metal"
+  ],
+  "bloodsimple": [
+    "metalcore",
+    "alternative metal",
+    "metal",
+    "nu metal",
+    "groove metal"
+  ],
+  "cane hill": [
+    "nu metal",
+    "metalcore",
+    "heavy metal"
+  ],
+  "alpha wolf": [
+    "metalcore",
+    "nu metalcore",
+    "deathcore",
+    "nu metal",
+    "hardcore"
+  ],
+  "chevelle": [
+    "alternative metal",
+    "alternative rock",
+    "nu metal"
+  ],
+  "downswing": [
+    "metalcore"
+  ],
+  "machine head": [
+    "thrash metal",
+    "groove metal",
+    "heavy metal",
+    "metal",
+    "nu metal",
+    "progressive metal"
+  ],
+  "stick to your guns": [
+    "hardcore punk",
+    "melodic hardcore",
+    "melodic metalcore",
+    "metal",
+    "metalcore",
+    "hardcore",
+    "punk"
+  ],
+  "lord of the lost": [
+    "gothic metal",
+    "gothic rock",
+    "industrial metal",
+    "industrial rock",
+    "metal",
+    "alternative metal",
+    "electro-industrial",
+    "gothic",
+    "heavy metal",
+    "industrial",
+    "medieval metal",
+    "symphonic rock"
+  ],
+  "avenged sevenfold": [
+    "metal",
+    "hard rock",
+    "alternative metal",
+    "heavy metal",
+    "melodic metalcore",
+    "metalcore",
+    "avant-garde metal",
+    "rock"
+  ],
+  "crystal lake": [
+    "metalcore",
+    "deathcore"
+  ],
+  "slipknot": [
+    "nu metal",
+    "alternative metal",
+    "metal",
+    "heavy metal",
+    "alternative rock",
+    "metalcore",
+    "rock"
+  ],
+  "rise against": [
+    "melodic hardcore",
+    "punk rock",
+    "rock",
+    "hardcore punk",
+    "punk",
+    "post-hardcore",
+    "alternative/indie rock",
+    "punk revival"
+  ],
+  "currents": [
+    "metalcore",
+    "death metal",
+    "deathcore",
+    "heavy metal",
+    "progressive metal",
+    "heavy metal"
+  ],
+  "fit for a king": [
+    "metalcore",
+    "melodic metalcore",
+    "post-hardcore",
+    "hardcore"
+  ],
+  "malevolence": [
+    "groove metal",
+    "metalcore",
+    "hardcore"
+  ],
+  "caliban": [
+    "metalcore",
+    "deathcore",
+    "melodic hardcore",
+    "melodic metalcore",
+    "metal",
+    "german",
+    "nrw"
+  ],
+  "saltatio mortis": [
+    "folk metal",
+    "medieval",
+    "medieval metal",
+    "german",
+    "medieval/folk-rock"
+  ],
+  "bring me the horizon": [
+    "metalcore",
+    "alternative rock",
+    "alternative metal",
+    "deathcore",
+    "pop rock",
+    "post-hardcore",
+    "emo",
+    "melodic metalcore",
+    "electronic",
+    "nu metal",
+    "screamo",
+    "death metal",
+    "electronic rock"
+  ],
+  "the black dahlia murder": [
+    "melodic death metal",
+    "death metal",
+    "metal",
+    "deathcore",
+    "metalcore"
+  ],
+  "patient sixty-seven": []
+}

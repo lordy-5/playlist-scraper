@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Playlist Metadata Exporter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>YouTube Playlist Exporter</h1>
+      <p class="subtitle">Extract tracklists and video metadata directly via YouTube Data API v3</p>
+    </header>
+
+    <main>
+      <!-- Configuration Panel -->
+      <section class="card">
+        <h2>1. Configuration</h2>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="apiKey">YouTube Data API Key <span class="required">*</span></label>
+            <input type="password" id="apiKey" placeholder="AIzaSy..." autocomplete="off">
+            <small>Get a key from <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud Console</a>. Stored locally in your browser.</small>
+          </div>
+          
+          <div class="form-group full-width">
+            <label for="playlistInput">Playlist URL or ID <span class="required">*</span></label>
+            <input type="text" id="playlistInput" placeholder="e.g. PLDcnymzs18LWRbTDsuNcCiFcMeq6ephMV or https://www.youtube.com/playlist?list=...">
+          </div>
+
+          <div class="form-group">
+            <label for="maxResults">Max Items to Fetch</label>
+            <select id="maxResults">
+              <option value="50">50 (1 Page)</option>
+              <option value="200" selected>200</option>
+              <option value="500">500</option>
+              <option value="all">All Items</option>
+            </select>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <label>
+              <input type="checkbox" id="saveKey" checked>
+              Remember API Key
+            </label>
+          </div>
+        </div>
+
+        <button id="fetchBtn" class="btn btn-primary">
+          <span class="btn-text">Fetch Playlist Data</span>
+          <span class="spinner hidden"></span>
+        </button>
+      </section>
+
+      <!-- Status & Alert Messages -->
+      <div id="statusMessage" class="alert hidden"></div>
+
+      <!-- Results Panel -->
+      <section id="resultsCard" class="card hidden">
+        <div class="results-header">
+          <div>
+            <h2>2. Results</h2>
+            <p id="itemCount" class="badge">0 tracks fetched</p>
+          </div>
+          <div class="export-actions">
+            <button id="exportCsvBtn" class="btn btn-secondary">Export CSV</button>
+            <button id="exportJsonBtn" class="btn btn-secondary">Export JSON</button>
+            <button id="copyJsonBtn" class="btn btn-outline">Copy JSON</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" id="searchInput" placeholder="Filter by title or channel...">
+        </div>
+
+        <div class="table-wrapper">
+          <table id="resultsTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Thumbnail</th>
+                <th>Title</th>
+                <th>Channel</th>
+                <th>Added</th>
+                <th>Released</th>
+                <th>Length</th>
+                <th>Video ID</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <!-- Dynamically Populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

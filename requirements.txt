@@ -1,0 +1,8 @@
+# Python packages for the analysis notebooks in Youtube/Data-Science/.
+# The scraper (Youtube/Playlist-Scraper/) needs nothing, it runs in the browser.
+# Install with: pip install -r requirements.txt
+pandas>=3.0
+matplotlib>=3.10
+requests>=2.33
+# Runs the notebooks in VS Code. For Jupyter in the browser, also install "jupyter".
+ipykernel>=7.0

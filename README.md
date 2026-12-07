@@ -1,0 +1,174 @@
+# Playlist-Scraper
+
+Export a YouTube playlist to CSV/JSON, then analyze it with Jupyter notebooks: top artists, first letters of song titles, genres (via MusicBrainz), release dates and song lengths.
+
+The project has two parts that are connected only by the exported CSV file:
+
+| Part | Folder | What it does |
+|---|---|---|
+| Scraper | `Youtube/Playlist-Scraper/` | Static web page that fetches a playlist through the YouTube Data API v3 and exports it |
+| Analysis | `Youtube/Data-Science/` | Five pandas/matplotlib notebooks that read the export |
+
+## 1. Scraper
+
+### Requirements
+
+- A **YouTube Data API v3 key**. Create one in the [Google Cloud Console](https://console.cloud.google.com/apis/credentials) and enable the "YouTube Data API v3" for the project. Under the key's **API restrictions**, limit it to "YouTube Data API v3", so it can't be used for other Google services.
+- A web browser. There is nothing to install or build.
+
+### Usage
+
+1. Open `Youtube/Playlist-Scraper/index.html` in a browser. Alternatively, serve the folder:
+   ```bash
+   cd Youtube/Playlist-Scraper
+   python -m http.server
+   ```
+   and open <http://localhost:8000>.
+2. Paste your API key. If "Remember API Key" is checked, the key is stored in your browser's `localStorage` and nowhere else.
+3. Paste a playlist URL (`https://www.youtube.com/playlist?list=...`) or just the playlist ID. The playlist must be public or unlisted.
+4. Choose how many items to fetch (50, 200, 500 or all) and click **Fetch Playlist Data**.
+5. Filter the results table by title, channel or video ID, then use **Export CSV**, **Export JSON** or **Copy JSON**.
+
+The API returns 50 items per request. For each page of 50, the scraper makes a second request to the `videos` endpoint to get the song lengths, so a 500-song playlist uses 20 requests from your daily quota of 10,000.
+
+The badge above the results shows the number of tracks and the total playlist length.
+
+If you change `script.js`, hard-reload the page (Ctrl+Shift+R). Otherwise the browser may keep running the old version.
+
+### CSV columns
+
+| Column | Meaning |
+|---|---|
+| `Index` | Position in the playlist |
+| `Title` | Video title |
+| `Video ID` | YouTube video ID |
+| `Channel` | Channel of the video. Auto-generated music videos use `<Artist> - Topic` |
+| `Added To Playlist` | Date the song was added to the playlist |
+| `URL` | Link to the video |
+| `Video Published` | Date the video was uploaded |
+| `Release Date` | Best release date found (see below) |
+| `Release Date Source` | Where `Release Date` came from: `phonogram`, `description` or `upload` |
+| `Duration (s)` | Video length in seconds. Empty for deleted or private videos |
+| `Duration` | Video length as `m:ss` or `h:mm:ss` |
+
+The JSON export contains the same data with camelCase field names (`videoId`, `addedAt`, `durationSeconds`, …), plus the thumbnail URL and each video's full `description`. The description is useful for checking a date by hand.
+
+For auto-generated `- Topic` videos, the video length is the track length. Official music videos and fan uploads can include intros or outros, so their length may be a bit longer than the song.
+
+### How the release date is determined
+
+YouTube has no "release date" field. The scraper takes it from the video description of auto-generated `- Topic` videos, which looks like this:
+
+```
+Provided to YouTube by Example Records
+...
+℗ 2017 Example Records
+Released on: 2017-10-20
+```
+
+The rules, in order:
+
+1. **`phonogram`**: the year from the `℗` line. It is used when it is earlier than the "Released on" year, or when there is no "Released on" line. The `℗` year is when the recording was first published, so it catches remasters, reissues and compilations. Only the year is known, so the date is stored as `YYYY-01-01` and the table shows it as e.g. `1994 (℗)`.
+2. **`description`**: the "Released on" date. This is the date of that specific release.
+3. **`upload`**: the video upload date, as a last resort. The table marks these with "(upload)".
+
+**Known limitation:** if a song is only available on YouTube from a reissue whose `℗` year is also the reissue year, the reissue date is shown. For example, songs from Trivium's *Ember to Inferno* (2003) show 2016 because YouTube may use the 2016 *Ab Initio* reissue, depending on the playlist.
+
+## 2. Analysis notebooks
+
+### Requirements
+
+Python 3 with `pandas`, `matplotlib` and `requests`, plus a way to run notebooks. From the repo's main folder:
+
+```bash
+pip install -r requirements.txt
+```
+
+This installs `ipykernel`, which is enough to run the notebooks in VS Code. To use Jupyter in the browser instead, also run `pip install jupyter`.
+
+### Usage
+
+1. Save the CSV export as `Youtube/Data-Science/csv/playlist.csv`.
+2. Open the notebooks with `Youtube/Data-Science/` as the working directory, because all paths are relative (`csv/...`).
+3. Run any notebook. Each one loads `csv/playlist.csv` itself, so they can be run in any order.
+
+| Notebook | Contents | Writes |
+|---|---|---|
+| `01_artist_counts.ipynb` | Songs per artist, top 10 chart | `csv/artist_counts.csv` |
+| `02_first_letters.ipynb` | First letters of song titles, top 10 chart | `csv/song_first_letter_counts.csv` |
+| `03_genres.ipynb` | Genre lookup, genre buckets, filter examples, charts per bucket | `csv/genre_buckets/*.csv`, `csv/musicbrainz_artist_genres.json` |
+| `04_release_dates.ipynb` | Release date filtering, songs per year/decade, top artists in a date range | nothing |
+| `05_song_lengths.ipynb` | Total playlist length, average/median length, shortest and longest songs, songs per length bracket, average length per artist, median length per decade | `csv/song_length_brackets.csv` |
+
+Notebooks 01–03 also work with CSVs exported by older versions of the scraper. Notebooks 04 and 05 need the newer columns (release dates and durations), so they ask you to re-export if those are missing.
+
+### Genres (`03_genres.ipynb`)
+
+- **Lookup:** each artist's genres and tags are looked up on [MusicBrainz](https://musicbrainz.org/doc/MusicBrainz_API). Before the lookup, `- Topic`, `Official` and `feat./ft.` suffixes are removed from the artist name.
+- **Speed:** requests are spaced about 1 second apart to respect the MusicBrainz rate limit, so the first run takes a few minutes.
+- **Cache:** results are saved in `csv/musicbrainz_artist_genres.json`, so later runs only look up new artists. Delete an artist's entry from the file to fetch it again.
+- **Contact for MusicBrainz:** MusicBrainz asks API clients for contact information (an email address or a website). Set yours once:
+  ```bash
+  cd Youtube/Data-Science
+  cp .env.example .env
+  ```
+  Then put your contact in `.env` as `MUSICBRAINZ_CONTACT=...`. The `.env` file is ignored by git, so your contact stays on your computer. The `MUSICBRAINZ_CONTACT` environment variable works too and takes priority over `.env`.
+  - Without a contact, the notebook still runs with the artists already in the cache. It stops with an error only when it needs to look up new artists.
+- **Genre buckets:** `GENRE_FILTERS` maps each bucket (e.g. "metalcore", "post-hardcore", "doom & sludge") to a set of MusicBrainz genres. There are 37 buckets covering rock and metal in detail. Genres outside rock and metal are grouped into a few broad buckets, with the rest in "other".
+  - A term matches every genre that contains it, so "death metal" also matches "melodic death metal".
+  - A term starting with `=` only matches that exact genre: `"=hardcore"` matches "hardcore" but not "post-hardcore". Use this for short terms that are part of other genre names.
+  - If you rename or remove a bucket, its old CSV in `csv/genre_buckets/` is deleted on the next run. Buckets with no songs are left out of the bucket chart.
+  - Songs can be in several buckets. Within a bucket, each song appears only once.
+  - `get_bucket_songs()` and `filter_by_genre_groups()` filter by one or more buckets.
+- **Which buckets are charted:** set `EXAMPLE_BUCKET`, `COMBINED_BUCKETS`, `PLOT_BUCKETS` and `PLOT_TERMS` in their cells.
+  - Empty buckets are skipped with a message instead of an error, so the notebook works for playlists of any genre.
+  - Bucket names that don't exist in `GENRE_FILTERS` are skipped with a warning.
+- **Failed lookups:** if MusicBrainz can't be reached or returns an error, that artist is skipped and retried on the next run. Failed lookups are not saved to the cache.
+
+### Release dates (`04_release_dates.ipynb`)
+
+`filter_by_date()` filters songs by a date range:
+
+```python
+filter_by_date(df, start="2010", end="2019")                          # released in the 2010s
+filter_by_date(df, end="1999", exclude_upload_dates=True)             # before 2000, reliable dates only
+filter_by_date(df, start="2026-10-01", column="Added To Playlist")    # added since October 2026
+```
+
+`start` and `end` are inclusive. A year as `end` covers the whole year.
+
+### Song lengths (`05_song_lengths.ipynb`)
+
+- **Length brackets:** set by `BRACKET_EDGES` (in minutes) and `BRACKET_LABELS`. The default brackets are < 3, 3–4, 4–5, 5–6, 6–8 and > 8 minutes. Each bracket includes its upper edge, so a song of exactly 3:00 counts as "< 3 min".
+- **Average per artist:** only artists with at least `MIN_SONGS` songs (default 5) are ranked, so one long song doesn't decide the ranking.
+- **Length per decade:** uses the median, so a few very long songs don't skew a decade.
+- Songs without a duration (deleted or private videos) are left out, and the notebook prints how many.
+
+## Project structure
+
+```
+LICENSE
+requirements.txt                             # Python packages for the notebooks
+Youtube/
+├── Playlist-Scraper/
+│   ├── index.html
+│   ├── script.js
+│   └── style.css
+└── Data-Science/
+    ├── 01_artist_counts.ipynb
+    ├── 02_first_letters.ipynb
+    ├── 03_genres.ipynb
+    ├── 04_release_dates.ipynb
+    ├── 05_song_lengths.ipynb
+    ├── .env.example                         # template for .env (MusicBrainz contact)
+    └── csv/
+        ├── playlist.csv                     # scraper export (input)
+        ├── musicbrainz_artist_genres.json   # genre cache
+        └── ...                              # generated outputs
+```
+
+`.gitignore` also ignores editor settings (`.vscode/`, `.idea/`), AI assistant files (`CLAUDE.md`, `AGENTS.md`, `.cursor/`, …), Python/Jupyter caches, `.env` and all `*.csv` files except `playlist.csv`, so the generated CSVs are not committed. The genre cache (`.json`) is committed on purpose: it saves MusicBrainz lookups, which are slow because of the 1-second rate limit. This may change if the file gets too big.
+
+## License
+
+[MIT](LICENSE): you can use, change and share this project, including in your own projects, as long as you keep the copyright notice.
