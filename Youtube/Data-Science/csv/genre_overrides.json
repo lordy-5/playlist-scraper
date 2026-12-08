@@ -1,0 +1,24 @@
+{
+  "patient sixty-seven": {"set": ["metalcore"]},
+  "gore.": {"set": ["alternative metal", "metalcore"]},
+  "avoid": {"set": ["alternative rock"]},
+
+  "trivium": {"remove": ["progressive metal"]},
+  "machine head": {"remove": ["progressive metal", "heavy metal"]},
+  "fit for an autopsy": {"remove": ["deathgrind"]},
+  "spite": {"remove": ["black metal"]},
+  "insomnium": {"remove": ["neofolk"]},
+  "bring me the horizon": {"remove": ["death metal", "pop rock", "electronic"]},
+  "motionless in white": {"remove": ["electronic", "hardcore"]},
+  "currents": {"remove": ["death metal", "deathcore", "heavy metal"]},
+  "scar symmetry": {"remove": ["groove metal"]},
+  "whitechapel": {"remove": ["alternative metal"]},
+  "like moths to flames": {"remove": ["hardcore", "progressive metalcore"]},
+  "avenged sevenfold": {"remove": ["avant-garde metal"]},
+  "cane hill": {"remove": ["heavy metal"]},
+  "devildriver": {"remove": ["heavy metal", "metalcore"]},
+  "august burns red": {"remove": ["heavy metal"]},
+  "slipknot": {"remove": ["heavy metal", "metalcore"]},
+  "system of a down": {"remove": ["heavy metal"]},
+  "the black dahlia murder": {"remove": ["metalcore", "deathcore"]}
+}

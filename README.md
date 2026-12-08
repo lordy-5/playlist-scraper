@@ -107,6 +107,9 @@ Notebooks 01–03 also work with CSVs exported by older versions of the scraper.
 - **Lookup:** each artist's genres and tags are looked up on [MusicBrainz](https://musicbrainz.org/doc/MusicBrainz_API). Before the lookup, `- Topic`, `Official` and `feat./ft.` suffixes are removed from the artist name.
 - **Speed:** requests are spaced about 1 second apart to respect the MusicBrainz rate limit, so the first run takes a few minutes.
 - **Cache:** results are saved in `csv/musicbrainz_artist_genres.json`, so later runs only look up new artists. Delete an artist's entry from the file to fetch it again.
+- **Manual fixes:** `csv/genre_overrides.json` corrects MusicBrainz results and is applied on top of the cache, so the fixes survive a fresh lookup. Keys are lowercased artist names without `- Topic`. Each entry can have:
+  - `set`: replaces the artist's genres completely. Use it when MusicBrainz matched a different artist with the same name, or has no genres. Artists with `set` are never looked up.
+  - `add` / `remove`: adds or drops single genres, for example `{"remove": ["deathgrind"]}`.
 - **Contact for MusicBrainz:** MusicBrainz asks API clients for contact information (an email address or a website). Set yours once:
   ```bash
   cd Youtube/Data-Science
@@ -164,10 +167,11 @@ Youtube/
     └── csv/
         ├── playlist.csv                     # scraper export (input)
         ├── musicbrainz_artist_genres.json   # genre cache
+        ├── genre_overrides.json             # manual genre fixes
         └── ...                              # generated outputs
 ```
 
-`.gitignore` also ignores editor settings (`.vscode/`, `.idea/`), AI assistant files (`CLAUDE.md`, `AGENTS.md`, `.cursor/`, …), Python/Jupyter caches, `.env` and all `*.csv` files except `playlist.csv`, so the generated CSVs are not committed. The genre cache (`.json`) is committed on purpose: it saves MusicBrainz lookups, which are slow because of the 1-second rate limit. This may change if the file gets too big.
+`.gitignore` also ignores editor settings (`.vscode/`, `.idea/`), AI assistant files (`CLAUDE.md`, `AGENTS.md`, `.cursor/`, …), Python/Jupyter caches, `.env` and all `*.csv` files except `playlist.csv`, so the generated CSVs are not committed. The genre cache and the manual overrides (`.json`) are committed on purpose: it saves MusicBrainz lookups, which are slow because of the 1-second rate limit. This may change if the file gets too big.
 
 ## License
 
