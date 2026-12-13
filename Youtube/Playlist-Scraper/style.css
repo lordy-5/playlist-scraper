@@ -264,6 +264,11 @@ th {
   font-weight: 600;
 }
 
+th.num, td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
 tr:hover {
   background-color: rgba(255, 255, 255, 0.03);
 }

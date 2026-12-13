@@ -2,6 +2,7 @@
   "patient sixty-seven": {"set": ["metalcore"]},
   "gore.": {"set": ["alternative metal", "metalcore"]},
   "avoid": {"set": ["alternative rock"]},
+  "soul harvester": {"set": ["thrash metal", "crossover thrash"]},
 
   "trivium": {"remove": ["progressive metal"]},
   "machine head": {"remove": ["progressive metal", "heavy metal"]},

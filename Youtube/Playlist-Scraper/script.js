@@ -85,24 +85,46 @@ function formatDuration(totalSeconds) {
   return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${s}` : `${m}:${s}`;
 }
 
-// playlistItems has no duration, so look it up with videos.list (up to 50 IDs per request, 1 quota unit).
-// Returns { videoId: seconds }. Deleted or private videos are missing from the result.
-async function fetchDurations(videoIds, apiKey) {
+// The API sends counts as strings and leaves them out when hidden (likes) or disabled (comments)
+function toCount(value) {
+  return value === undefined ? null : Number(value);
+}
+
+// playlistItems has no duration or statistics, so look them up with videos.list
+// (up to 50 IDs per request, 1 quota unit no matter how many parts are requested).
+// Returns { videoId: { durationSeconds, views, likes, comments, allowedRegions, blockedRegions } }.
+// Deleted or private videos are missing from the result.
+// regionRestriction is only present for restricted videos: "allowed" lists the only countries where the video plays,
+// "blocked" the countries where it doesn't (ISO 3166-1 alpha-2 codes). Labels sometimes deliver an album separately
+// per region, and each delivery gets its own Topic video with its own (much smaller) view count.
+async function fetchVideoDetails(videoIds, apiKey) {
   const ids = videoIds.filter(Boolean);
   if (!ids.length) return {};
 
-  const url = `https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${ids.join(",")}&maxResults=50&key=${apiKey}`;
+  const url = `https://www.googleapis.com/youtube/v3/videos?part=contentDetails,statistics&id=${ids.join(",")}&maxResults=50&key=${apiKey}`;
   const res = await fetch(url);
   const data = await res.json();
   if (!res.ok) {
-    throw new Error(data.error?.message || "Failed to fetch video durations.");
+    throw new Error(data.error?.message || "Failed to fetch video details.");
   }
 
-  const durations = {};
+  const details = {};
   for (const video of data.items || []) {
-    durations[video.id] = parseIsoDuration(video.contentDetails?.duration);
+    details[video.id] = {
+      durationSeconds: parseIsoDuration(video.contentDetails?.duration),
+      views: toCount(video.statistics?.viewCount),
+      likes: toCount(video.statistics?.likeCount),
+      comments: toCount(video.statistics?.commentCount),
+      allowedRegions: video.contentDetails?.regionRestriction?.allowed || [],
+      blockedRegions: video.contentDetails?.regionRestriction?.blocked || []
+    };
   }
-  return durations;
+  return details;
+}
+
+// 1234567 -> "1,234,567", null -> "-"
+function formatCount(count) {
+  return count === null || count === undefined ? "-" : count.toLocaleString("en-US");
 }
 
 // Fetch Items using YouTube Data API v3
@@ -182,10 +204,16 @@ async function fetchPlaylistData() {
         };
       });
 
-      const durations = await fetchDurations(processedItems.map(i => i.videoId), apiKey);
+      const details = await fetchVideoDetails(processedItems.map(i => i.videoId), apiKey);
       for (const item of processedItems) {
-        item.durationSeconds = durations[item.videoId] ?? null;
+        const d = details[item.videoId] || {};
+        item.durationSeconds = d.durationSeconds ?? null;
         item.duration = formatDuration(item.durationSeconds);
+        item.views = d.views ?? null;
+        item.likes = d.likes ?? null;
+        item.comments = d.comments ?? null;
+        item.allowedRegions = d.allowedRegions || [];
+        item.blockedRegions = d.blockedRegions || [];
       }
 
       state.items.push(...processedItems);
@@ -222,6 +250,7 @@ function renderTable(items) {
         ? `${item.releaseDate.slice(0, 4)} <small title="Year from the ℗ line in the description">(℗)</small>`
         : item.releaseDate}${item.releaseDateSource === "upload" ? ' <small title="Video upload date, no release date in description">(upload)</small>' : ""}</td>
       <td>${item.duration || "-"}</td>
+      <td class="num">${formatCount(item.views)}</td>
       <td><a href="https://www.youtube.com/watch?v=${item.videoId}" target="_blank" class="video-link">${item.videoId}</a></td>
     `;
     tableBody.appendChild(tr);
@@ -244,7 +273,7 @@ function exportToCSV() {
   if (!state.items.length) return;
 
   // New columns are appended at the end so positional readers of older exports keep working
-  const headers = ["Index", "Title", "Video ID", "Channel", "Added To Playlist", "URL", "Video Published", "Release Date", "Release Date Source", "Duration (s)", "Duration"];
+  const headers = ["Index", "Title", "Video ID", "Channel", "Added To Playlist", "URL", "Video Published", "Release Date", "Release Date Source", "Duration (s)", "Duration", "Views", "Likes", "Comments", "Allowed Regions", "Blocked Regions"];
   const rows = state.items.map(i => [
     i.index,
     `"${i.title.replace(/"/g, '""')}"`,
@@ -256,7 +285,13 @@ function exportToCSV() {
     `"${i.releaseDate}"`,
     `"${i.releaseDateSource}"`,
     i.durationSeconds ?? "",
-    `"${i.duration}"`
+    `"${i.duration}"`,
+    i.views ?? "",
+    i.likes ?? "",
+    i.comments ?? "",
+    // space-separated country codes, empty when the video has no such restriction
+    `"${i.allowedRegions.join(" ")}"`,
+    `"${i.blockedRegions.join(" ")}"`
   ]);
 
   const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(r => r.join(","))].join("\n");

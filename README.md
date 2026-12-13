@@ -1,13 +1,33 @@
 # Playlist-Scraper
 
-Export a YouTube playlist to CSV/JSON, then analyze it with Jupyter notebooks: top artists, first letters of song titles, genres (via MusicBrainz), release dates and song lengths.
+Export a YouTube playlist to CSV/JSON, then analyze it with Jupyter notebooks: top artists, first letters of song titles, genres (via MusicBrainz), release dates, song lengths and popularity (views and likes).
 
 The project has two parts that are connected only by the exported CSV file:
 
 | Part | Folder | What it does |
 |---|---|---|
 | Scraper | `Youtube/Playlist-Scraper/` | Static web page that fetches a playlist through the YouTube Data API v3 and exports it |
-| Analysis | `Youtube/Data-Science/` | Five pandas/matplotlib notebooks that read the export |
+| Analysis | `Youtube/Data-Science/` | Six pandas/matplotlib notebooks that read the export |
+
+### Note: view counts are often far too low
+
+The view counts in the export are the views of **the exact video in your playlist**. For music this is often only part of a song's real popularity.
+
+YouTube creates a separate auto-generated `- Topic` video (an "Art Track") for every song **per release and per delivery**, and each one counts its own views. Several copies of the same song exist when:
+
+- the song is on several releases: single, album, deluxe edition, compilation or remaster;
+- a label or distributor uploads its whole catalogue again, for example after a label sale or a new distribution deal, while the old copies stay online, sometimes only in some countries;
+- a label delivers separately per region, for example one copy only for Germany, Austria and Switzerland and another for the rest of the world.
+
+YouTube Music combines all copies of a song into one "plays" count. When you add a song to a playlist, though, it saves **one** copy, usually the newest one available in your country. So a song can show 6M plays in YouTube Music while the video in your playlist has 100K views. In one tested playlist, about 60 of 590 songs were affected.
+
+The YouTube Data API has no way to connect these copies or to read YouTube Music's play count. The popularity notebook (`06_popularity.ipynb`) therefore:
+
+- leaves out songs whose video doesn't play in the US, the UK and Germany (**regional copies**), unless you enter a play count for them;
+- lists **suspected small copies** to check by hand;
+- uses play counts that you copy from YouTube Music into `csv/view_overrides.json`.
+
+See [Popularity](#popularity-06_popularityipynb) for details. All other notebooks are unaffected.
 
 ## 1. Scraper
 
@@ -26,12 +46,12 @@ The project has two parts that are connected only by the exported CSV file:
    and open <http://localhost:8000>.
 2. Paste your API key. If "Remember API Key" is checked, the key is stored in your browser's `localStorage` and nowhere else.
 3. Paste a playlist URL (`https://www.youtube.com/playlist?list=...`) or just the playlist ID. The playlist must be public or unlisted.
-4. Choose how many items to fetch (50, 200, 500 or all) and click **Fetch Playlist Data**.
+4. Choose how many items to fetch (50, 200, 500 or all; default 200) and click **Fetch Playlist Data**.
 5. Filter the results table by title, channel or video ID, then use **Export CSV**, **Export JSON** or **Copy JSON**.
 
-The API returns 50 items per request. For each page of 50, the scraper makes a second request to the `videos` endpoint to get the song lengths, so a 500-song playlist uses 20 requests from your daily quota of 10,000.
+The API returns 50 items per request. For each page of 50, the scraper makes a second request to the `videos` endpoint to get the song lengths and view, like and comment counts, so a 500-song playlist uses 20 requests from your daily quota of 10,000.
 
-The badge above the results shows the number of tracks and the total playlist length.
+The badge above the results shows the number of tracks and the total playlist length. The table also shows each video's view count.
 
 If you change `script.js`, hard-reload the page (Ctrl+Shift+R). Otherwise the browser may keep running the old version.
 
@@ -50,10 +70,17 @@ If you change `script.js`, hard-reload the page (Ctrl+Shift+R). Otherwise the br
 | `Release Date Source` | Where `Release Date` came from: `phonogram`, `description` or `upload` |
 | `Duration (s)` | Video length in seconds. Empty for deleted or private videos |
 | `Duration` | Video length as `m:ss` or `h:mm:ss` |
+| `Views` | View count at the time of the export. Empty for deleted or private videos |
+| `Likes` | Like count. Empty if the uploader hides it |
+| `Comments` | Comment count. Empty if comments are turned off |
+| `Allowed Regions` | Country codes (e.g. `AT CH DE`) if the video plays **only** in these countries, otherwise empty |
+| `Blocked Regions` | Country codes if the video plays everywhere **except** in these countries, otherwise empty |
 
-The JSON export contains the same data with camelCase field names (`videoId`, `addedAt`, `durationSeconds`, …), plus the thumbnail URL and each video's full `description`. The description is useful for checking a date by hand.
+The JSON export contains the same data with camelCase field names (`videoId`, `addedAt`, `durationSeconds`, `views`, …), plus the thumbnail URL and each video's full `description`. The description is useful for checking a date by hand.
 
 For auto-generated `- Topic` videos, the video length is the track length. Official music videos and fan uploads can include intros or outros, so their length may be a bit longer than the song.
+
+The view, like and comment counts belong to the exact video in the playlist, which is often only one of several copies of the song. See [the note on view counts](#note-view-counts-are-often-far-too-low). The region columns show which videos are regional copies.
 
 ### How the release date is determined
 
@@ -78,7 +105,7 @@ The rules, in order:
 
 ### Requirements
 
-Python 3 with `pandas`, `matplotlib` and `requests`, plus a way to run notebooks. From the repo's main folder:
+Python 3.11 or newer (pandas 3 requires it) with `pandas`, `numpy`, `matplotlib` and `requests`, plus a way to run notebooks. From the repo's main folder:
 
 ```bash
 pip install -r requirements.txt
@@ -99,8 +126,9 @@ This installs `ipykernel`, which is enough to run the notebooks in VS Code. To u
 | `03_genres.ipynb` | Genre lookup, genre buckets, filter examples, charts per bucket | `csv/genre_buckets/*.csv`, `csv/musicbrainz_artist_genres.json` |
 | `04_release_dates.ipynb` | Release date filtering, songs per year/decade, top artists in a date range | nothing |
 | `05_song_lengths.ipynb` | Total playlist length, average/median length, shortest and longest songs, songs per length bracket, average length per artist, median length per decade | `csv/song_length_brackets.csv` |
+| `06_popularity.ipynb` | Most obscure songs vs. biggest hits, views by release date, likes per 100 views per artist, mainstream score, songs per view bracket, lists of regional copies and suspected small copies | `csv/song_view_brackets.csv` |
 
-Notebooks 01–03 also work with CSVs exported by older versions of the scraper. Notebooks 04 and 05 need the newer columns (release dates and durations), so they ask you to re-export if those are missing.
+Notebooks 01–03 also work with CSVs exported by older versions of the scraper. Notebooks 04–06 need the newer columns (release dates, durations, view counts and regions), so they ask you to re-export if those are missing.
 
 ### Genres (`03_genres.ipynb`)
 
@@ -147,31 +175,28 @@ filter_by_date(df, start="2026-10-01", column="Added To Playlist")    # added si
 - **Length per decade:** uses the median, so a few very long songs don't skew a decade.
 - Songs without a duration (deleted or private videos) are left out, and the notebook prints how many.
 
-## Project structure
+### Popularity (`06_popularity.ipynb`)
 
-```
-LICENSE
-requirements.txt                             # Python packages for the notebooks
-Youtube/
-├── Playlist-Scraper/
-│   ├── index.html
-│   ├── script.js
-│   └── style.css
-└── Data-Science/
-    ├── 01_artist_counts.ipynb
-    ├── 02_first_letters.ipynb
-    ├── 03_genres.ipynb
-    ├── 04_release_dates.ipynb
-    ├── 05_song_lengths.ipynb
-    ├── .env.example                         # template for .env (MusicBrainz contact)
-    └── csv/
-        ├── playlist.csv                     # scraper export (input)
-        ├── musicbrainz_artist_genres.json   # genre cache
-        ├── genre_overrides.json             # manual genre fixes
-        └── ...                              # generated outputs
-```
+- **Regional copies:** a song whose video can't be played in all of `REFERENCE_COUNTRIES` (default `US`, `GB`, `DE`) counts as a regional copy. Its view count covers only that copy, so it is left out of all charts and the score, and listed at the end of the notebook. Songs released worldwide are always available in these countries, even the many that YouTube limits to the ~120 countries where YouTube Music exists.
+  - Missing only the US is enough: a Lamb Of God song with 241 countries but not the US had 6.1M views on that copy and 48M plays in YouTube Music.
+  - "nowhere (switched off)" in the list means the video plays in no country any more, usually a pre-release single after the album came out. YouTube Music quietly plays another copy. Re-add the song from the album to get a working video.
+- **Manual play counts:** YouTube Music shows a song's plays across all its copies, which the API doesn't provide. For songs where that number is much higher than the video's views, add it to `csv/view_overrides.json`, keyed by video ID:
+  ```json
+  "AGkivmOc1WU": {"plays": 758000, "song": "High On Fire - Electric Messiah"}
+  ```
+  `song` is only there to keep the file readable. The notebook uses `plays` in place of the views, also for regional copies, which then return to the charts. Songs with a manual count are left out of the like/view ratio, because their likes belong to the small copy.
+- **Suspected small copies:** the end of the notebook lists songs that were uploaded at least `LATE_UPLOAD_YEARS` (1) year after release and have less than `SUSPECT_SHARE` (default 20%) of the median views of the artist's other songs. Often the label uploaded the song again and most plays are on an older copy. Check these in YouTube Music and add the real count to `csv/view_overrides.json`. Not every suspect is wrong: some are just less popular songs. If the views are right, add the song without `plays`, e.g. `"H8QKNfaPAio": {"song": "Fit For An Autopsy - Mask Maker"}`, so it isn't listed again.
+- **Recent releases:** songs released less than `RECENT_MONTHS` (3) months ago are left out of the obscure list, because they haven't had time to collect views.
+- **Obscure vs. hits:** the `N_SONGS` (default 10) songs with the fewest and the most views, on a log scale.
+- **Views by release date:** one dot per song plus the median per decade. With `EXCLUDE_UPLOAD_DATES = True`, songs whose release date is only the upload date are left out.
+- **Like/view ratio:** likes per 100 views, summed over all of an artist's songs. Only artists with at least `MIN_SONGS` songs (default 3) are ranked. Songs with hidden likes or a manual play count are left out.
+- **Mainstream score:** each song gets 0–100 on a log scale of its views, from `SCORE_MIN_VIEWS` (1,000 views = 0) to `SCORE_MAX_VIEWS` (1 billion = 100), so every 10× more views adds about 17 points. The playlist score is the average, and the notebook also shows the most mainstream and most underground artists.
+- **View brackets:** set by `VIEW_EDGES` and `VIEW_LABELS`. The defaults are ≤ 10K, 10K–100K, 100K–1M, 1M–10M, 10M–100M and > 100M views.
+- The counts are a snapshot from the export. Re-export to update them.
 
-`.gitignore` also ignores editor settings (`.vscode/`, `.idea/`), AI assistant files (`CLAUDE.md`, `AGENTS.md`, `.cursor/`, …), Python/Jupyter caches, `.env` and all `*.csv` files except `playlist.csv`, so the generated CSVs are not committed. The genre cache and the manual overrides (`.json`) are committed on purpose: it saves MusicBrainz lookups, which are slow because of the 1-second rate limit. This may change if the file gets too big.
+## Further Information
+
+`.gitignore` ignores editor settings (`.vscode/`, `.idea/`), AI assistant files (`CLAUDE.md`, `AGENTS.md`, `.cursor/`, …), Python/Jupyter caches, `.env` and all `*.csv` files except `playlist.csv`, so the generated CSVs are not committed. The `.json` files in `csv/` are committed on purpose. The genre cache saves MusicBrainz lookups, which are slow because of the 1-second rate limit (this may change if the file gets too big). The two override files contain manual work that can't be regenerated.
 
 ## License
 
