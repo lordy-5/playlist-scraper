@@ -53,7 +53,7 @@ The API returns 50 items per request. For each page of 50, the scraper makes a s
 
 The badge above the results shows the number of tracks and the total playlist length. The table also shows each video's view count.
 
-If you change `script.js`, hard-reload the page (Ctrl+Shift+R). Otherwise the browser may keep running the old version.
+If you change a file in `js/`, hard-reload the page (Ctrl+Shift+R). Otherwise the browser may keep running the old version.
 
 ### CSV columns
 

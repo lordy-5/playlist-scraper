@@ -98,6 +98,13 @@
     </main>
   </div>
 
-  <script src="script.js"></script>
+  <!-- Plain scripts instead of ES modules, so the page also works when opened straight from disk (file://).
+       They share their functions, so the order matters: helpers first, app.js last. -->
+  <script src="js/format.js"></script>
+  <script src="js/release-date.js"></script>
+  <script src="js/youtube-api.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
