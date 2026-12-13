@@ -1,13 +1,13 @@
 # Playlist-Scraper
 
-Export a YouTube playlist to CSV/JSON, then analyze it with Jupyter notebooks: top artists, first letters of song titles, genres (via MusicBrainz), release dates and song lengths.
+Export a YouTube playlist to CSV/JSON, then analyze it with Jupyter notebooks: top artists, first letters of song titles, genres (via MusicBrainz), release dates, song lengths and popularity (views and likes).
 
 The project has two parts that are connected only by the exported CSV file:
 
 | Part | Folder | What it does |
 |---|---|---|
 | Scraper | `Youtube/Playlist-Scraper/` | Static web page that fetches a playlist through the YouTube Data API v3 and exports it |
-| Analysis | `Youtube/Data-Science/` | Five pandas/matplotlib notebooks that read the export |
+| Analysis | `Youtube/Data-Science/` | Six pandas/matplotlib notebooks that read the export |
 
 ## 1. Scraper
 
@@ -29,9 +29,9 @@ The project has two parts that are connected only by the exported CSV file:
 4. Choose how many items to fetch (50, 200, 500 or all) and click **Fetch Playlist Data**.
 5. Filter the results table by title, channel or video ID, then use **Export CSV**, **Export JSON** or **Copy JSON**.
 
-The API returns 50 items per request. For each page of 50, the scraper makes a second request to the `videos` endpoint to get the song lengths, so a 500-song playlist uses 20 requests from your daily quota of 10,000.
+The API returns 50 items per request. For each page of 50, the scraper makes a second request to the `videos` endpoint to get the song lengths and view, like and comment counts, so a 500-song playlist uses 20 requests from your daily quota of 10,000.
 
-The badge above the results shows the number of tracks and the total playlist length.
+The badge above the results shows the number of tracks and the total playlist length. The table also shows each video's view count.
 
 If you change `script.js`, hard-reload the page (Ctrl+Shift+R). Otherwise the browser may keep running the old version.
 
@@ -50,10 +50,15 @@ If you change `script.js`, hard-reload the page (Ctrl+Shift+R). Otherwise the br
 | `Release Date Source` | Where `Release Date` came from: `phonogram`, `description` or `upload` |
 | `Duration (s)` | Video length in seconds. Empty for deleted or private videos |
 | `Duration` | Video length as `m:ss` or `h:mm:ss` |
+| `Views` | View count at the time of the export. Empty for deleted or private videos |
+| `Likes` | Like count. Empty if the uploader hides it |
+| `Comments` | Comment count. Empty if comments are turned off |
 
-The JSON export contains the same data with camelCase field names (`videoId`, `addedAt`, `durationSeconds`, …), plus the thumbnail URL and each video's full `description`. The description is useful for checking a date by hand.
+The JSON export contains the same data with camelCase field names (`videoId`, `addedAt`, `durationSeconds`, `views`, …), plus the thumbnail URL and each video's full `description`. The description is useful for checking a date by hand.
 
 For auto-generated `- Topic` videos, the video length is the track length. Official music videos and fan uploads can include intros or outros, so their length may be a bit longer than the song.
+
+The view, like and comment counts belong to the exact video in the playlist. A `- Topic` video usually has far fewer views than the band's official music video of the same song.
 
 ### How the release date is determined
 
@@ -99,8 +104,9 @@ This installs `ipykernel`, which is enough to run the notebooks in VS Code. To u
 | `03_genres.ipynb` | Genre lookup, genre buckets, filter examples, charts per bucket | `csv/genre_buckets/*.csv`, `csv/musicbrainz_artist_genres.json` |
 | `04_release_dates.ipynb` | Release date filtering, songs per year/decade, top artists in a date range | nothing |
 | `05_song_lengths.ipynb` | Total playlist length, average/median length, shortest and longest songs, songs per length bracket, average length per artist, median length per decade | `csv/song_length_brackets.csv` |
+| `06_popularity.ipynb` | Most obscure songs vs. biggest hits, views by release date, likes per 100 views per artist, mainstream score, songs per view bracket | `csv/song_view_brackets.csv` |
 
-Notebooks 01–03 also work with CSVs exported by older versions of the scraper. Notebooks 04 and 05 need the newer columns (release dates and durations), so they ask you to re-export if those are missing.
+Notebooks 01–03 also work with CSVs exported by older versions of the scraper. Notebooks 04–06 need the newer columns (release dates, durations and view counts), so they ask you to re-export if those are missing.
 
 ### Genres (`03_genres.ipynb`)
 
@@ -147,6 +153,15 @@ filter_by_date(df, start="2026-10-01", column="Added To Playlist")    # added si
 - **Length per decade:** uses the median, so a few very long songs don't skew a decade.
 - Songs without a duration (deleted or private videos) are left out, and the notebook prints how many.
 
+### Popularity (`06_popularity.ipynb`)
+
+- **Obscure vs. hits:** the `N_SONGS` (default 10) songs with the fewest and the most views, on a log scale.
+- **Views by release date:** one dot per song plus the median per decade. With `EXCLUDE_UPLOAD_DATES = True`, songs whose release date is only the upload date are left out.
+- **Like/view ratio:** likes per 100 views, summed over all of an artist's songs. Only artists with at least `MIN_SONGS` songs (default 3) are ranked, and songs with hidden likes are left out.
+- **Mainstream score:** each song gets 0–100 on a log scale of its views, from `SCORE_MIN_VIEWS` (1,000 views = 0) to `SCORE_MAX_VIEWS` (1 billion = 100), so every 10× more views adds about 17 points. The playlist score is the average, and the notebook also shows the most mainstream and most underground artists.
+- **View brackets:** set by `VIEW_EDGES` and `VIEW_LABELS`. The defaults are ≤ 10K, 10K–100K, 100K–1M, 1M–10M, 10M–100M and > 100M views.
+- The counts are a snapshot from the export. Re-export to update them.
+
 ## Project structure
 
 ```
@@ -163,6 +178,7 @@ Youtube/
     ├── 03_genres.ipynb
     ├── 04_release_dates.ipynb
     ├── 05_song_lengths.ipynb
+    ├── 06_popularity.ipynb
     ├── .env.example                         # template for .env (MusicBrainz contact)
     └── csv/
         ├── playlist.csv                     # scraper export (input)
