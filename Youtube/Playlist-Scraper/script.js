@@ -92,7 +92,11 @@ function toCount(value) {
 
 // playlistItems has no duration or statistics, so look them up with videos.list
 // (up to 50 IDs per request, 1 quota unit no matter how many parts are requested).
-// Returns { videoId: { durationSeconds, views, likes, comments } }. Deleted or private videos are missing from the result.
+// Returns { videoId: { durationSeconds, views, likes, comments, allowedRegions, blockedRegions } }.
+// Deleted or private videos are missing from the result.
+// regionRestriction is only present for restricted videos: "allowed" lists the only countries where the video plays,
+// "blocked" the countries where it doesn't (ISO 3166-1 alpha-2 codes). Labels sometimes deliver an album separately
+// per region, and each delivery gets its own Topic video with its own (much smaller) view count.
 async function fetchVideoDetails(videoIds, apiKey) {
   const ids = videoIds.filter(Boolean);
   if (!ids.length) return {};
@@ -110,7 +114,9 @@ async function fetchVideoDetails(videoIds, apiKey) {
       durationSeconds: parseIsoDuration(video.contentDetails?.duration),
       views: toCount(video.statistics?.viewCount),
       likes: toCount(video.statistics?.likeCount),
-      comments: toCount(video.statistics?.commentCount)
+      comments: toCount(video.statistics?.commentCount),
+      allowedRegions: video.contentDetails?.regionRestriction?.allowed || [],
+      blockedRegions: video.contentDetails?.regionRestriction?.blocked || []
     };
   }
   return details;
@@ -206,6 +212,8 @@ async function fetchPlaylistData() {
         item.views = d.views ?? null;
         item.likes = d.likes ?? null;
         item.comments = d.comments ?? null;
+        item.allowedRegions = d.allowedRegions || [];
+        item.blockedRegions = d.blockedRegions || [];
       }
 
       state.items.push(...processedItems);
@@ -265,7 +273,7 @@ function exportToCSV() {
   if (!state.items.length) return;
 
   // New columns are appended at the end so positional readers of older exports keep working
-  const headers = ["Index", "Title", "Video ID", "Channel", "Added To Playlist", "URL", "Video Published", "Release Date", "Release Date Source", "Duration (s)", "Duration", "Views", "Likes", "Comments"];
+  const headers = ["Index", "Title", "Video ID", "Channel", "Added To Playlist", "URL", "Video Published", "Release Date", "Release Date Source", "Duration (s)", "Duration", "Views", "Likes", "Comments", "Allowed Regions", "Blocked Regions"];
   const rows = state.items.map(i => [
     i.index,
     `"${i.title.replace(/"/g, '""')}"`,
@@ -280,7 +288,10 @@ function exportToCSV() {
     `"${i.duration}"`,
     i.views ?? "",
     i.likes ?? "",
-    i.comments ?? ""
+    i.comments ?? "",
+    // space-separated country codes, empty when the video has no such restriction
+    `"${i.allowedRegions.join(" ")}"`,
+    `"${i.blockedRegions.join(" ")}"`
   ]);
 
   const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(r => r.join(","))].join("\n");

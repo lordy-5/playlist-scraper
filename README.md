@@ -53,12 +53,16 @@ If you change `script.js`, hard-reload the page (Ctrl+Shift+R). Otherwise the br
 | `Views` | View count at the time of the export. Empty for deleted or private videos |
 | `Likes` | Like count. Empty if the uploader hides it |
 | `Comments` | Comment count. Empty if comments are turned off |
+| `Allowed Regions` | Country codes (e.g. `AT CH DE`) if the video plays **only** in these countries, otherwise empty |
+| `Blocked Regions` | Country codes if the video plays everywhere **except** in these countries, otherwise empty |
 
 The JSON export contains the same data with camelCase field names (`videoId`, `addedAt`, `durationSeconds`, `views`, …), plus the thumbnail URL and each video's full `description`. The description is useful for checking a date by hand.
 
 For auto-generated `- Topic` videos, the video length is the track length. Official music videos and fan uploads can include intros or outros, so their length may be a bit longer than the song.
 
 The view, like and comment counts belong to the exact video in the playlist. A `- Topic` video usually has far fewer views than the band's official music video of the same song.
+
+Labels sometimes deliver an album separately per region, for example only for Germany, Austria and Switzerland, and each delivery gets its own Topic video. YouTube Music adds the copy that plays in your country, but its "plays" count covers all copies. So a song can show 200K plays in YouTube Music while the video in your playlist has 500 views. The region columns make these regional copies visible.
 
 ### How the release date is determined
 
@@ -106,7 +110,7 @@ This installs `ipykernel`, which is enough to run the notebooks in VS Code. To u
 | `05_song_lengths.ipynb` | Total playlist length, average/median length, shortest and longest songs, songs per length bracket, average length per artist, median length per decade | `csv/song_length_brackets.csv` |
 | `06_popularity.ipynb` | Most obscure songs vs. biggest hits, views by release date, likes per 100 views per artist, mainstream score, songs per view bracket | `csv/song_view_brackets.csv` |
 
-Notebooks 01–03 also work with CSVs exported by older versions of the scraper. Notebooks 04–06 need the newer columns (release dates, durations and view counts), so they ask you to re-export if those are missing.
+Notebooks 01–03 also work with CSVs exported by older versions of the scraper. Notebooks 04–06 need the newer columns (release dates, durations, view counts and regions), so they ask you to re-export if those are missing.
 
 ### Genres (`03_genres.ipynb`)
 
@@ -155,6 +159,14 @@ filter_by_date(df, start="2026-10-01", column="Added To Playlist")    # added si
 
 ### Popularity (`06_popularity.ipynb`)
 
+- **Regional copies:** a song whose video can't be played in all of `REFERENCE_COUNTRIES` (default `US`, `GB`, `DE`) counts as a regional copy. Its view count covers only that copy, so it is left out of all charts and the score, and listed at the end of the notebook. Songs released worldwide are always available in these countries, even the many that YouTube limits to the ~120 countries where YouTube Music exists.
+- **Manual play counts:** YouTube Music shows a song's plays across all its copies, which the API doesn't provide. For songs where that number is much higher than the video's views, add it to `csv/view_overrides.json`, keyed by video ID:
+  ```json
+  "AGkivmOc1WU": {"plays": 758000, "song": "High On Fire - Electric Messiah"}
+  ```
+  `song` is only there to keep the file readable. The notebook uses `plays` in place of the views, also for regional copies, which then return to the charts. Songs with a manual count are left out of the like/view ratio, because their likes belong to the small copy.
+- **Suspected small copies:** the end of the notebook lists songs that were uploaded at least `LATE_UPLOAD_YEARS` (1) year after release and have less than `SUSPECT_SHARE` (10%) of the median views of the artist's other songs. Often the label uploaded the song again and most plays are on an older copy. Check these in YouTube Music and add the real count to `csv/view_overrides.json`. Not every suspect is wrong: some are just less popular songs.
+- **Recent releases:** songs released less than `RECENT_MONTHS` (3) months ago are left out of the obscure list, because they haven't had time to collect views.
 - **Obscure vs. hits:** the `N_SONGS` (default 10) songs with the fewest and the most views, on a log scale.
 - **Views by release date:** one dot per song plus the median per decade. With `EXCLUDE_UPLOAD_DATES = True`, songs whose release date is only the upload date are left out.
 - **Like/view ratio:** likes per 100 views, summed over all of an artist's songs. Only artists with at least `MIN_SONGS` songs (default 3) are ranked, and songs with hidden likes are left out.
@@ -184,10 +196,11 @@ Youtube/
         ├── playlist.csv                     # scraper export (input)
         ├── musicbrainz_artist_genres.json   # genre cache
         ├── genre_overrides.json             # manual genre fixes
+        ├── view_overrides.json              # manual play counts from YouTube Music
         └── ...                              # generated outputs
 ```
 
-`.gitignore` also ignores editor settings (`.vscode/`, `.idea/`), AI assistant files (`CLAUDE.md`, `AGENTS.md`, `.cursor/`, …), Python/Jupyter caches, `.env` and all `*.csv` files except `playlist.csv`, so the generated CSVs are not committed. The genre cache and the manual overrides (`.json`) are committed on purpose: it saves MusicBrainz lookups, which are slow because of the 1-second rate limit. This may change if the file gets too big.
+`.gitignore` also ignores editor settings (`.vscode/`, `.idea/`), AI assistant files (`CLAUDE.md`, `AGENTS.md`, `.cursor/`, …), Python/Jupyter caches, `.env` and all `*.csv` files except `playlist.csv`, so the generated CSVs are not committed. The genre cache and the manual overrides (`.json` files) are committed on purpose: it saves MusicBrainz lookups, which are slow because of the 1-second rate limit. This may change if the file gets too big.
 
 ## License
 
