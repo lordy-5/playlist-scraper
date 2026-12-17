@@ -56,7 +56,7 @@ function renderTable(items) {
     tr.innerHTML = `
       <td>${item.index}</td>
       <td>${item.thumbnail ? `<img src="${item.thumbnail}" class="thumb" alt="thumb">` : "-"}</td>
-      <td><strong>${escapeHtml(item.title)}</strong></td>
+      <td><strong>${escapeHtml(item.title)}</strong>${item.album ? `<br><small>${escapeHtml(item.album)}</small>` : ""}</td>
       <td>${escapeHtml(item.channelTitle)}</td>
       <td>${item.addedAt}</td>
       <td>${releaseDateCell(item)}</td>
