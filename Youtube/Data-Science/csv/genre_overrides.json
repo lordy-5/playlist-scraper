@@ -3,6 +3,7 @@
   "gore.": {"set": ["alternative metal", "metalcore"]},
   "avoid": {"set": ["alternative rock"]},
   "soul harvester": {"set": ["thrash metal", "crossover thrash"]},
+  "from this point on": {"set": ["nu metalcore"]},
 
   "trivium": {"remove": ["progressive metal"]},
   "machine head": {"remove": ["progressive metal", "heavy metal"]},
@@ -16,7 +17,7 @@
   "whitechapel": {"remove": ["alternative metal"]},
   "like moths to flames": {"remove": ["hardcore", "progressive metalcore"]},
   "avenged sevenfold": {"remove": ["avant-garde metal"]},
-  "cane hill": {"remove": ["heavy metal"]},
+  "cane hill": {"remove": ["heavy metal"], "add": ["nu metalcore"]},
   "devildriver": {"remove": ["heavy metal", "metalcore"]},
   "august burns red": {"remove": ["heavy metal"]},
   "slipknot": {"remove": ["heavy metal", "metalcore"]},
