@@ -225,6 +225,8 @@ filter_by_date(df, start="2026-10-01", column="Added To Playlist")    # added si
 
 `.gitignore` ignores editor settings (`.vscode/`, `.idea/`), AI assistant files (`CLAUDE.md`, `AGENTS.md`, `.cursor/`, …), Python/Jupyter caches, `.env` and all `*.csv` files except `playlist.csv`, so the generated CSVs are not committed. The `.json` files in `csv/` are committed on purpose. The genre and release type caches save MusicBrainz lookups, which are slow because of the 1-second rate limit and because MusicBrainz is often busy (this may change if the files get too big). The override files contain manual work that can't be regenerated.
 
+`VERSION` holds the project version. The notebooks send it to MusicBrainz as part of their name (`PlaylistScraper/1.1`), so update it whenever you create a release tag.
+
 ## License
 
 [MIT](LICENSE): you can use, change and share this project, including in your own projects, as long as you keep the copyright notice.
