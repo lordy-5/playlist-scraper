@@ -1,13 +1,13 @@
 # Playlist-Scraper
 
-Export a YouTube playlist to CSV/JSON, then analyze it with Jupyter notebooks: top artists, first letters of song titles, genres (via MusicBrainz), release dates, song lengths and popularity (views and likes).
+Export a YouTube playlist to CSV/JSON, then analyze it with Jupyter notebooks: top artists, first letters of song titles, genres (via MusicBrainz), release dates, song lengths, popularity (views and likes) and albums.
 
 The project has two parts that are connected only by the exported CSV file:
 
 | Part | Folder | What it does |
 |---|---|---|
 | Scraper | `Youtube/Playlist-Scraper/` | Static web page that fetches a playlist through the YouTube Data API v3 and exports it |
-| Analysis | `Youtube/Data-Science/` | Six pandas/matplotlib notebooks that read the export |
+| Analysis | `Youtube/Data-Science/` | Seven pandas/matplotlib notebooks that read the export |
 
 ### Note: view counts are often far too low
 
@@ -51,7 +51,7 @@ See [Popularity](#popularity-06_popularityipynb) for details. All other notebook
 
 The API returns 50 items per request. For each page of 50, the scraper makes a second request to the `videos` endpoint to get the song lengths and view, like and comment counts, so a 500-song playlist uses 20 requests from your daily quota of 10,000.
 
-The badge above the results shows the number of tracks and the total playlist length. The table also shows each video's view count.
+The badge above the results shows the number of tracks and the total playlist length. The table also shows each video's view count, and the album under the song title.
 
 If you change a file in `js/`, hard-reload the page (Ctrl+Shift+R). Otherwise the browser may keep running the old version.
 
@@ -75,8 +75,9 @@ If you change a file in `js/`, hard-reload the page (Ctrl+Shift+R). Otherwise th
 | `Comments` | Comment count. Empty if comments are turned off |
 | `Allowed Regions` | Country codes (e.g. `AT CH DE`) if the video plays **only** in these countries, otherwise empty |
 | `Blocked Regions` | Country codes if the video plays everywhere **except** in these countries, otherwise empty |
+| `Album` | Album the song is from, read from the description of auto-generated `- Topic` videos. Empty for other videos. A single is listed as an album named like the song |
 
-The JSON export contains the same data with camelCase field names (`videoId`, `addedAt`, `durationSeconds`, `views`, …), plus the thumbnail URL and each video's full `description`. The description is useful for checking a date by hand.
+The JSON export contains the same data with camelCase field names (`videoId`, `addedAt`, `durationSeconds`, `views`, `album`, …), plus the thumbnail URL and each video's full `description`. The description is useful for checking a date by hand.
 
 For auto-generated `- Topic` videos, the video length is the track length. Official music videos and fan uploads can include intros or outros, so their length may be a bit longer than the song.
 
@@ -127,8 +128,9 @@ This installs `ipykernel`, which is enough to run the notebooks in VS Code. To u
 | `04_release_dates.ipynb` | Release date filtering, songs per year/decade, top artists in a date range | nothing |
 | `05_song_lengths.ipynb` | Total playlist length, average/median length, shortest and longest songs, songs per length bracket, average length per artist, median length per decade | `csv/song_length_brackets.csv` |
 | `06_popularity.ipynb` | Most obscure songs vs. biggest hits, views by release date, likes per 100 views per artist, mainstream score, songs per view bracket, lists of regional copies and suspected small copies | `csv/song_view_brackets.csv` |
+| `07_albums.ipynb` | Release types (album, EP, single) via MusicBrainz, top albums, songs per album (cherry-picked or whole albums), albums, EPs and singles per artist, release types of the top artists with several types, title tracks, special editions | `csv/album_counts.csv`, `csv/musicbrainz_release_types.json` |
 
-Notebooks 01–03 also work with CSVs exported by older versions of the scraper. Notebooks 04–06 need the newer columns (release dates, durations, view counts and regions), so they ask you to re-export if those are missing.
+Notebooks 01–03 also work with CSVs exported by older versions of the scraper. Notebooks 04–07 need the newer columns (release dates, durations, view counts, regions and albums), so they ask you to re-export if those are missing.
 
 ### Genres (`03_genres.ipynb`)
 
@@ -194,9 +196,36 @@ filter_by_date(df, start="2026-10-01", column="Added To Playlist")    # added si
 - **View brackets:** set by `VIEW_EDGES` and `VIEW_LABELS`. The defaults are ≤ 10K, 10K–100K, 100K–1M, 1M–10M, 10M–100M and > 100M views.
 - The counts are a snapshot from the export. Re-export to update them.
 
+### Albums (`07_albums.ipynb`)
+
+- **Which songs count:** only auto-generated `- Topic` videos have an album. Other videos are left out, and the notebook prints how many.
+- **Editions:** "Toxicity (Deluxe Edition)" and "Toxicity" count as one album. A bracketed suffix with one of the words in `EDITION_WORDS` (deluxe, remaster, anniversary, …) marks an edition. Songs from special editions are listed in their own section.
+- **Top albums and albums per artist:** the `TOP_N` (default 20) albums with the most songs, and the artists with songs from the most different albums.
+- **Cherry-picked or whole albums:** how many albums you take 1, 2, 3, … songs from. Albums with `MANY_SONGS` (default 5) or more songs share one bar.
+- **Release types:** YouTube doesn't say whether a release is an album, an EP or a single, so the notebook takes the first of these that applies:
+  1. a manual entry in `csv/release_overrides.json`;
+  2. the type of the artist's release group with the same name on MusicBrainz. The notebook finds the artist and fetches its whole discography in two or three requests, then caches the result per release in `csv/musicbrainz_release_types.json` (delete an entry to look it up again). Compilations and live albums get their own type. This needs a MusicBrainz contact, set up as for the genre notebook (see above). The first run takes a few seconds per artist, longer when MusicBrainz is busy, and can be stopped and resumed. Without a contact, or with `LOOKUP_RELEASE_TYPES = False`, only cached releases get a MusicBrainz type;
+  3. "EP" in the album name;
+  4. a release named like its only song in the playlist counts as a single (it could also be a title track);
+  5. everything else counts as an album.
+
+  Only albums are counted in "Top albums" and "Cherry-picked or whole albums"; "Albums per artist" shows EPs, singles, compilations and live albums in their own columns (compilations and live albums only if there are any). The notebook lists all EPs, singles, compilations and live albums with the source of their type, and `csv/album_counts.csv` has a `Type` and a `Type Source` column.
+- **Release types per artist:** a chart of the `MIXED_TOP_N` (default 10) artists with the most releases, counting only artists with at least two types of release in the playlist (for example albums and EPs). Each bar is split by type.
+- **Manual fixes:** `csv/release_overrides.json` is keyed by `"Artist | Album"` (album without edition suffix, case doesn't matter). `"type"` sets the type (`Album`, `EP`, `Single`, `Compilation` or `Live`); `"part_of"` counts the songs under another release of the same artist, for example singles that came out before the EP they are on:
+
+  ```json
+  {
+    "Trivium | Struck Dead": {"type": "EP"},
+    "Trivium | Bury Me With My Screams": {"part_of": "Struck Dead"}
+  }
+  ```
+- **Singles and title tracks:** YouTube lists a single as an album named like the song, and a title track looks the same. The release type tells them apart. Without one, a song counts as a title track only when another song from that album is in the playlist, and otherwise as "single or title track". Pre-release singles are sometimes switched off once the album is out, so adding such songs again from the album keeps the video working.
+
 ## Further Information
 
-`.gitignore` ignores editor settings (`.vscode/`, `.idea/`), AI assistant files (`CLAUDE.md`, `AGENTS.md`, `.cursor/`, …), Python/Jupyter caches, `.env` and all `*.csv` files except `playlist.csv`, so the generated CSVs are not committed. The `.json` files in `csv/` are committed on purpose. The genre cache saves MusicBrainz lookups, which are slow because of the 1-second rate limit (this may change if the file gets too big). The two override files contain manual work that can't be regenerated.
+`.gitignore` ignores editor settings (`.vscode/`, `.idea/`), AI assistant files (`CLAUDE.md`, `AGENTS.md`, `.cursor/`, …), Python/Jupyter caches, `.env` and all `*.csv` files except `playlist.csv`, so the generated CSVs are not committed. The `.json` files in `csv/` are committed on purpose. The genre and release type caches save MusicBrainz lookups, which are slow because of the 1-second rate limit and because MusicBrainz is often busy (this may change if the files get too big). The override files contain manual work that can't be regenerated.
+
+`VERSION` holds the project version. The notebooks send it to MusicBrainz as part of their name (`PlaylistScraper/1.1`), so update it whenever you create a release tag.
 
 ## License
 

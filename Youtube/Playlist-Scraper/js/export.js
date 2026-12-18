@@ -4,7 +4,8 @@
 // New columns are appended at the end so positional readers of older exports keep working
 const CSV_HEADERS = [
   "Index", "Title", "Video ID", "Channel", "Added To Playlist", "URL", "Video Published", "Release Date",
-  "Release Date Source", "Duration (s)", "Duration", "Views", "Likes", "Comments", "Allowed Regions", "Blocked Regions"
+  "Release Date Source", "Duration (s)", "Duration", "Views", "Likes", "Comments", "Allowed Regions", "Blocked Regions",
+  "Album"
 ];
 
 // Text field for the CSV: quoted, with inner quotes doubled
@@ -30,7 +31,8 @@ function toCsvRow(i) {
     i.comments ?? "",
     // space-separated country codes, empty when the video has no such restriction
     csvText(i.allowedRegions.join(" ")),
-    csvText(i.blockedRegions.join(" "))
+    csvText(i.blockedRegions.join(" ")),
+    csvText(i.album)
   ];
 }
 

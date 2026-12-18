@@ -64,6 +64,7 @@ function toPlaylistItem(item, index) {
     videoPublishedAt,
     releaseDate: release.date,
     releaseDateSource: release.source,
+    album: extractAlbum(description),
     thumbnail: item.snippet.thumbnails?.default?.url || "",
     // only included in the JSON export, useful for checking dates by hand
     description
