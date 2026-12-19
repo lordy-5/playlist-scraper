@@ -1,13 +1,13 @@
 # Playlist-Scraper
 
-Export a YouTube playlist to CSV/JSON, then analyze it with Jupyter notebooks: top artists, first letters of song titles, genres (via MusicBrainz), release dates, song lengths, popularity (views and likes) and albums.
+Export a YouTube playlist to CSV/JSON, then analyze it with Jupyter notebooks: top artists, first letters of song titles, genres (via MusicBrainz), release dates, song lengths, popularity (views and likes), albums and how the playlist grew.
 
 The project has two parts that are connected only by the exported CSV file:
 
 | Part | Folder | What it does |
 |---|---|---|
 | Scraper | `Youtube/Playlist-Scraper/` | Static web page that fetches a playlist through the YouTube Data API v3 and exports it |
-| Analysis | `Youtube/Data-Science/` | Seven pandas/matplotlib notebooks that read the export |
+| Analysis | `Youtube/Data-Science/` | Eight pandas/matplotlib notebooks that read the export |
 
 ### Note: view counts are often far too low
 
@@ -129,8 +129,9 @@ This installs `ipykernel`, which is enough to run the notebooks in VS Code. To u
 | `05_song_lengths.ipynb` | Total playlist length, average/median length, shortest and longest songs, songs per length bracket, average length per artist, median length per decade | `csv/song_length_brackets.csv` |
 | `06_popularity.ipynb` | Most obscure songs vs. biggest hits, views by release date, likes per 100 views per artist, mainstream score, songs per view bracket, lists of regional copies and suspected small copies | `csv/song_view_brackets.csv` |
 | `07_albums.ipynb` | Release types (album, EP, single) via MusicBrainz, top albums, songs per album (cherry-picked or whole albums), albums, EPs and singles per artist, release types of the top artists with several types, title tracks, special editions | `csv/album_counts.csv`, `csv/musicbrainz_release_types.json` |
+| `08_added_to_playlist.ipynb` | Playlist growth (songs added per month, size over time), discovery lag (how long after release songs were added), fastest adds and oldest finds, music age over time, new artists per month, binges | nothing |
 
-Notebooks 01–03 also work with CSVs exported by older versions of the scraper. Notebooks 04–07 need the newer columns (release dates, durations, view counts, regions and albums), so they ask you to re-export if those are missing.
+Notebooks 01–03 also work with CSVs exported by older versions of the scraper. So does 08, but it skips the sections that need release dates (discovery lag and music age). Notebooks 04–07 need the newer columns (release dates, durations, view counts, regions and albums), so they ask you to re-export if those are missing.
 
 ### Genres (`03_genres.ipynb`)
 
@@ -221,11 +222,24 @@ filter_by_date(df, start="2026-10-01", column="Added To Playlist")    # added si
   ```
 - **Singles and title tracks:** YouTube lists a single as an album named like the song, and a title track looks the same. The release type tells them apart. Without one, a song counts as a title track only when another song from that album is in the playlist, and otherwise as "single or title track". Pre-release singles are sometimes switched off once the album is out, so adding such songs again from the album keeps the video working.
 
+### Added to playlist (`08_added_to_playlist.ipynb`)
+
+- **Playlist growth:** songs added per month, and the playlist's total size over time. Months without new songs show as empty, and the current month is marked as "so far".
+- **Discovery lag:** how long after its release each song was added, in brackets from "new release" (within `NEW_RELEASE_DAYS`, default 30) to over 10 years, plus the `N_LIST` (default 10) fastest adds and oldest finds.
+  - Two charts show the `TOP_ARTISTS` (default 10) artists with the most new releases, and with the most songs that were over `OLD_SONG_YEARS` (default 10) years old when added.
+  - If only the release year is known, the release day is estimated: the day after the video's upload if it was uploaded that year (`- Topic` videos usually go online one day before the release), otherwise the middle of the year.
+  - Songs whose release date is only the upload date are left out.
+- **Music age over time:** every song by the day it was added and its release date, with the median release date per month, to see whether the added music gets older or newer. Months with fewer than `MIN_MONTH_SONGS` (default 10) songs get no median.
+- **Artist discovery:** new artists per month, with the names for the last `RECENT_MONTHS` (default 6) months. An artist counts as new in the month their first song was added.
+- **Binges:** at least `BINGE_SONGS` (default 5) songs by one artist with no more than `BINGE_GAP_DAYS` (default 3) days between one add and the next. The chart shows the `TOP_BINGES` (default 15) biggest, and whether the artist was new or already in the playlist.
+- The date is the day a song was added, in UTC. A song that was removed and added again counts on the day it was added last.
+- Days are shown as `DD.MM.YYYY`. Change `DATE_FORMAT` in the setup cell for another format.
+
 ## Further Information
 
 `.gitignore` ignores editor settings (`.vscode/`, `.idea/`), AI assistant files (`CLAUDE.md`, `AGENTS.md`, `.cursor/`, …), Python/Jupyter caches, `.env` and all `*.csv` files except `playlist.csv`, so the generated CSVs are not committed. The `.json` files in `csv/` are committed on purpose. The genre and release type caches save MusicBrainz lookups, which are slow because of the 1-second rate limit and because MusicBrainz is often busy (this may change if the files get too big). The override files contain manual work that can't be regenerated.
 
-`VERSION` holds the project version. The notebooks send it to MusicBrainz as part of their name (`PlaylistScraper/1.1`), so update it whenever you create a release tag.
+`VERSION` holds the project version. The notebooks send it to MusicBrainz as part of their name (`PlaylistScraper/<version>`).
 
 ## License
 
