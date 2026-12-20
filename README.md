@@ -180,7 +180,7 @@ filter_by_date(df, end="1999", exclude_upload_dates=True)             # before 2
 filter_by_date(df, start="2026-10-01", column="Added To Playlist")    # added since October 2026
 ```
 
-`start` and `end` are inclusive and can be a year, a month (`"2019-06"`, `"June 2019"`) or a day. A year or month as `end` counts completely. Write days as `YYYY-MM-DD`.
+`start` and `end` are inclusive and can be a year, a month (`"2019-06"`, `"06.2019"`, `"June 2019"`) or a day (`"2019-06-01"`, `"01.06.2019"`). A year or month as `end` counts completely. Don't use slashes: `"05/09/2015"` is read the American way, as May 9.
 
 ### Song lengths (`05_song_lengths.ipynb`)
 
@@ -201,7 +201,7 @@ filter_by_date(df, start="2026-10-01", column="Added To Playlist")    # added si
   ```
   `song` is only there to keep the file readable. The notebook uses `plays` in place of the views, also for regional copies, which then return to the charts. Songs with a manual count are left out of the like/view ratio, because their likes belong to the small copy.
 - **Suspected small copies:** the end of the notebook lists songs that were uploaded at least `LATE_UPLOAD_YEARS` (1) year after release and have less than `SUSPECT_SHARE` (default 20%) of the median views of the artist's other songs. Often the label uploaded the song again and most plays are on an older copy. Check these in YouTube Music and add the real count to `csv/view_overrides.json`. Not every suspect is wrong: some are just less popular songs. If the views are right, add the song without `plays`, e.g. `"H8QKNfaPAio": {"song": "Fit For An Autopsy - Mask Maker"}`, so it isn't listed again.
-- **Recent releases:** songs released less than `RECENT_MONTHS` (3) months ago are left out of the obscure list, because they haven't had time to collect views.
+- **Recent releases:** songs released less than `RECENT_MONTHS` (3) months ago are left out of the obscure list, because they haven't had time to collect views. If only the release year is known and the video was uploaded that year, the day after the upload counts as the release.
 - **Obscure vs. hits:** the `N_SONGS` (default 10) songs with the fewest and the most views, on a log scale.
 - **Views by release date:** one dot per song plus the median per decade. With `EXCLUDE_UPLOAD_DATES = True`, songs whose release date is only the upload date are left out.
 - **Like/view ratio:** likes per 100 views, summed over all of an artist's songs. Only artists with at least `MIN_SONGS` songs (default 3) are ranked. Songs with hidden likes or a manual play count are left out.
