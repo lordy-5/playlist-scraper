@@ -23,7 +23,7 @@ YouTube Music combines all copies of a song into one "plays" count. When you add
 
 The YouTube Data API has no way to connect these copies or to read YouTube Music's play count. The popularity notebook (`06_popularity.ipynb`) therefore:
 
-- leaves out songs whose video doesn't play in the US, the UK and Germany (**regional copies**), unless you enter a play count for them;
+- leaves out songs whose video can't be played in the US, the UK or Germany (**regional copies**), unless you enter a play count for them;
 - lists **suspected small copies** to check by hand;
 - uses play counts that you copy from YouTube Music into `csv/view_overrides.json`.
 
@@ -62,7 +62,7 @@ If you change a file in `js/`, hard-reload the page (Ctrl+Shift+R). Otherwise th
 | `Index` | Position in the playlist |
 | `Title` | Video title |
 | `Video ID` | YouTube video ID |
-| `Channel` | Channel of the video. Auto-generated music videos use `<Artist> - Topic` |
+| `Channel` | Channel of the video. Auto-generated music videos use `<Artist> - Topic`. `Unknown` for deleted or private videos |
 | `Added To Playlist` | Date the song was added to the playlist |
 | `URL` | Link to the video |
 | `Video Published` | Date the video was uploaded |
@@ -81,7 +81,7 @@ The JSON export contains the same data with camelCase field names (`videoId`, `a
 
 For auto-generated `- Topic` videos, the video length is the track length. Official music videos and fan uploads can include intros or outros, so their length may be a bit longer than the song.
 
-The view, like and comment counts belong to the exact video in the playlist, which is often only one of several copies of the song. See [the note on view counts](#note-view-counts-are-often-far-too-low). The region columns show which videos are regional copies.
+The view, like and comment counts are often too low for music, see [the note on view counts](#note-view-counts-are-often-far-too-low). The region columns show which videos are regional copies.
 
 ### How the release date is determined
 
@@ -112,54 +112,71 @@ Python 3.11 or newer (pandas 3 requires it) with `pandas`, `numpy`, `matplotlib`
 pip install -r requirements.txt
 ```
 
-This installs `ipykernel`, which is enough to run the notebooks in VS Code. To use Jupyter in the browser instead, also run `pip install jupyter`.
+This also installs `ipykernel`, which is enough to run the notebooks in VS Code. To use Jupyter in the browser instead, also run `pip install jupyter`.
 
 ### Usage
 
 1. Save the CSV export as `Youtube/Data-Science/csv/playlist.csv`.
 2. Open the notebooks with `Youtube/Data-Science/` as the working directory, because all paths are relative (`csv/...`).
-3. Run any notebook. Each one loads `csv/playlist.csv` itself, so they can be run in any order.
+3. Run any notebook. Each one loads `csv/playlist.csv` itself, so they can be run in any order. Deleted and private videos are left out, because YouTube no longer gives their title or artist.
 
-| Notebook | Contents | Writes |
-|---|---|---|
-| `01_artist_counts.ipynb` | Songs per artist, top 10 chart | `csv/artist_counts.csv` |
-| `02_first_letters.ipynb` | First letters of song titles, top 10 chart | `csv/song_first_letter_counts.csv` |
-| `03_genres.ipynb` | Genre lookup, genre buckets, filter examples, charts per bucket | `csv/genre_buckets/*.csv`, `csv/musicbrainz_artist_genres.json` |
-| `04_release_dates.ipynb` | Release date filtering, songs per year/decade, top artists in a date range | nothing |
-| `05_song_lengths.ipynb` | Total playlist length, average/median length, shortest and longest songs, songs per length bracket, average length per artist, median length per decade | `csv/song_length_brackets.csv` |
-| `06_popularity.ipynb` | Most obscure songs vs. biggest hits, views by release date, likes per 100 views per artist, mainstream score, songs per view bracket, lists of regional copies and suspected small copies | `csv/song_view_brackets.csv` |
-| `07_albums.ipynb` | Release types (album, EP, single) via MusicBrainz, top albums, songs per album (cherry-picked or whole albums), albums, EPs and singles per artist, release types of the top artists with several types, title tracks, special editions | `csv/album_counts.csv`, `csv/musicbrainz_release_types.json` |
-| `08_added_to_playlist.ipynb` | Playlist growth (songs added per month, size over time), discovery lag (how long after release songs were added), fastest adds and oldest finds, music age over time, new artists per month, binges | nothing |
+The notebooks:
+
+- [01 Artist counts](#artist-counts-01_artist_countsipynb)
+- [02 First letters](#first-letters-02_first_lettersipynb)
+- [03 Genres](#genres-03_genresipynb)
+- [04 Release dates](#release-dates-04_release_datesipynb)
+- [05 Song lengths](#song-lengths-05_song_lengthsipynb)
+- [06 Popularity](#popularity-06_popularityipynb)
+- [07 Albums](#albums-07_albumsipynb)
+- [08 Added to playlist](#added-to-playlist-08_added_to_playlistipynb)
 
 Notebooks 01–03 also work with CSVs exported by older versions of the scraper. So does 08, but it skips the sections that need release dates (discovery lag and music age). Notebooks 04–07 need the newer columns (release dates, durations, view counts, regions and albums), so they ask you to re-export if those are missing.
 
-### Genres (`03_genres.ipynb`)
+### MusicBrainz
 
-- **Lookup:** each artist's genres and tags are looked up on [MusicBrainz](https://musicbrainz.org/doc/MusicBrainz_API). Before the lookup, `- Topic`, `Official` and `feat./ft.` suffixes are removed from the artist name.
-- **Speed:** requests are spaced about 1 second apart to respect the MusicBrainz rate limit, so the first run takes a few minutes.
-- **Cache:** results are saved in `csv/musicbrainz_artist_genres.json`, so later runs only look up new artists. Delete an artist's entry from the file to fetch it again.
-- **Manual fixes:** `csv/genre_overrides.json` corrects MusicBrainz results and is applied on top of the cache, so the fixes survive a fresh lookup. Keys are lowercased artist names without `- Topic`. Each entry can have:
-  - `set`: replaces the artist's genres completely. Use it when MusicBrainz matched a different artist with the same name, or has no genres. Artists with `set` are never looked up.
-  - `add` / `remove`: adds or drops single genres, for example `{"remove": ["deathgrind"]}`.
-- **Contact for MusicBrainz:** MusicBrainz asks API clients for contact information (an email address or a website). Set yours once:
+[Genres](#genres-03_genresipynb) (03) and [Albums](#albums-07_albumsipynb) (07) look up data on [MusicBrainz](https://musicbrainz.org/doc/MusicBrainz_API), a free music database: 03 gets each artist's genres, 07 finds out whether a release is an album, an EP or a single. The other notebooks don't need it.
+
+- **Contact:** MusicBrainz asks API clients for contact information (an email address or a website). Set yours once for both notebooks:
   ```bash
   cd Youtube/Data-Science
   cp .env.example .env
   ```
-  Then put your contact in `.env` as `MUSICBRAINZ_CONTACT=...`. The `.env` file is ignored by git, so your contact stays on your computer. The `MUSICBRAINZ_CONTACT` environment variable works too and takes priority over `.env`.
-  - Without a contact, the notebook still runs with the artists already in the cache. It stops with an error only when it needs to look up new artists.
+  Then put your contact in `.env` as `MUSICBRAINZ_CONTACT=...`. The `.env` file is ignored by git, so your contact is sent to MusicBrainz but never ends up in the repo. The `MUSICBRAINZ_CONTACT` environment variable works too and takes priority over `.env`.
+- **Without a contact:** both notebooks still use the results that are already cached. 03 stops with an error when it needs to look up new artists; 07 works out the type of new releases without MusicBrainz.
+- **Speed:** requests are spaced about 1 second apart to respect the rate limit, so the first run takes a few minutes, longer when MusicBrainz is busy. The lookup can be stopped at any time; the next run continues where it stopped.
+- **Failed lookups:** when MusicBrainz is busy or can't be reached, each request is retried for up to 2 minutes. If it still fails, the lookup is skipped and tried again on the next run.
+- **Cache:** results are saved in `csv/musicbrainz_artist_genres.json` (03) and `csv/musicbrainz_release_types.json` (07), so later runs only look up what's new. Artists and releases that MusicBrainz doesn't have are saved too. Delete an entry from the file to look it up again.
+- **Manual fixes:** `csv/genre_overrides.json` (03) and `csv/release_overrides.json` (07) correct wrong or missing results. They are applied on top of the cache, so the fixes survive a fresh lookup. The sections of the two notebooks explain the entries.
+
+### Artist counts (`01_artist_counts.ipynb`)
+
+Counts the songs per artist and charts the top 10. Writes `csv/artist_counts.csv`.
+
+### First letters (`02_first_letters.ipynb`)
+
+Counts the first letters of the song titles and charts the top 10. Writes `csv/song_first_letter_counts.csv`.
+
+### Genres (`03_genres.ipynb`)
+
+- **Lookup:** each artist's genres and tags come from [MusicBrainz](#musicbrainz). Before the lookup, `- Topic`, `Official` and `feat./ft.` suffixes are removed from the artist name. The search results are compared by name, and the closest spelling wins, because the first result is often a different artist: "AVOID" finds "avoid!avoid" first. If several artists share exactly the same name, the notebook can still pick the wrong one; correct it with `set` (see below). Artists that aren't on MusicBrainz are listed.
+- **Manual fixes:** keys in `csv/genre_overrides.json` are lowercased artist names without `- Topic`. Each entry can have:
+  - `set`: replaces the artist's genres completely. Use it when MusicBrainz matched the wrong artist or has no genres. Artists with `set` are never looked up.
+  - `add` / `remove`: adds or drops single genres, for example `{"remove": ["deathgrind"]}`.
 - **Genre buckets:** `GENRE_FILTERS` maps each bucket (e.g. "metalcore", "post-hardcore", "doom & sludge") to a set of MusicBrainz genres. There are 37 buckets covering rock and metal in detail. Genres outside rock and metal are grouped into a few broad buckets, with the rest in "other".
   - A term matches every genre that contains it, so "death metal" also matches "melodic death metal".
   - A term starting with `=` only matches that exact genre: `"=hardcore"` matches "hardcore" but not "post-hardcore". Use this for short terms that are part of other genre names.
-  - If you rename or remove a bucket, its old CSV in `csv/genre_buckets/` is deleted on the next run. Buckets with no songs are left out of the bucket chart.
+  - If you rename or remove a bucket, its old CSV in `csv/genre_buckets/` is deleted on the next run.
   - Songs can be in several buckets. Within a bucket, each song appears only once.
   - `get_bucket_songs()` and `filter_by_genre_groups()` filter by one or more buckets.
+- **Output:** one CSV per bucket in `csv/genre_buckets/`.
 - **Which buckets are charted:** set `EXAMPLE_BUCKET`, `COMBINED_BUCKETS`, `PLOT_BUCKETS` and `PLOT_TERMS` in their cells.
-  - Empty buckets are skipped with a message instead of an error, so the notebook works for playlists of any genre.
+  - Empty buckets are left out of the charts instead of causing an error, so the notebook works for playlists of any genre.
   - Bucket names that don't exist in `GENRE_FILTERS` are skipped with a warning.
-- **Failed lookups:** if MusicBrainz can't be reached or returns an error, that artist is skipped and retried on the next run. Failed lookups are not saved to the cache.
 
 ### Release dates (`04_release_dates.ipynb`)
+
+Charts the songs per release year and decade, and the top artists of a date range (`RANGE_START` and `RANGE_END`).
 
 `filter_by_date()` filters songs by a date range:
 
@@ -169,32 +186,32 @@ filter_by_date(df, end="1999", exclude_upload_dates=True)             # before 2
 filter_by_date(df, start="2026-10-01", column="Added To Playlist")    # added since October 2026
 ```
 
-`start` and `end` are inclusive. A year as `end` covers the whole year.
+`start` and `end` are inclusive and can be a year, a month (`"2019-06"`, `"06.2019"`, `"June 2019"`) or a day (`"2019-06-01"`, `"01.06.2019"`). A year or month as `end` counts completely. Don't use slashes: `"05/09/2015"` is read the American way, as May 9.
 
 ### Song lengths (`05_song_lengths.ipynb`)
 
-- **Length brackets:** set by `BRACKET_EDGES` (in minutes) and `BRACKET_LABELS`. The default brackets are < 3, 3–4, 4–5, 5–6, 6–8 and > 8 minutes. Each bracket includes its upper edge, so a song of exactly 3:00 counts as "< 3 min".
+- **Summary:** total playlist length, average and median song length, and the 5 shortest and longest songs.
+- **Length brackets:** set by `BRACKET_EDGES` (in minutes) and `BRACKET_LABELS`. The default brackets are < 3, 3–4, 4–5, 5–6, 6–8 and > 8 minutes. Each bracket includes its upper edge, so a song of exactly 3:00 counts as "< 3 min". Writes `csv/song_length_brackets.csv`.
 - **Average per artist:** only artists with at least `MIN_SONGS` songs (default 5) are ranked, so one long song doesn't decide the ranking.
 - **Length per decade:** uses the median, so a few very long songs don't skew a decade.
-- Songs without a duration (deleted or private videos) are left out, and the notebook prints how many.
 
 ### Popularity (`06_popularity.ipynb`)
 
 - **Regional copies:** a song whose video can't be played in all of `REFERENCE_COUNTRIES` (default `US`, `GB`, `DE`) counts as a regional copy. Its view count covers only that copy, so it is left out of all charts and the score, and listed at the end of the notebook. Songs released worldwide are always available in these countries, even the many that YouTube limits to the ~120 countries where YouTube Music exists.
   - Missing only the US is enough: a Lamb Of God song with 241 countries but not the US had 6.1M views on that copy and 48M plays in YouTube Music.
   - "nowhere (switched off)" in the list means the video plays in no country any more, usually a pre-release single after the album came out. YouTube Music quietly plays another copy. Re-add the song from the album to get a working video.
-- **Manual play counts:** YouTube Music shows a song's plays across all its copies, which the API doesn't provide. For songs where that number is much higher than the video's views, add it to `csv/view_overrides.json`, keyed by video ID:
+- **Manual play counts:** if YouTube Music shows many more plays for a song than the video has views, add that number to `csv/view_overrides.json`, keyed by video ID:
   ```json
   "AGkivmOc1WU": {"plays": 758000, "song": "High On Fire - Electric Messiah"}
   ```
-  `song` is only there to keep the file readable. The notebook uses `plays` in place of the views, also for regional copies, which then return to the charts. Songs with a manual count are left out of the like/view ratio, because their likes belong to the small copy.
-- **Suspected small copies:** the end of the notebook lists songs that were uploaded at least `LATE_UPLOAD_YEARS` (1) year after release and have less than `SUSPECT_SHARE` (default 20%) of the median views of the artist's other songs. Often the label uploaded the song again and most plays are on an older copy. Check these in YouTube Music and add the real count to `csv/view_overrides.json`. Not every suspect is wrong: some are just less popular songs. If the views are right, add the song without `plays`, e.g. `"H8QKNfaPAio": {"song": "Fit For An Autopsy - Mask Maker"}`, so it isn't listed again.
-- **Recent releases:** songs released less than `RECENT_MONTHS` (3) months ago are left out of the obscure list, because they haven't had time to collect views.
+  `song` is only there to keep the file readable. The notebook uses `plays` in place of the views, also for regional copies, which then return to the charts.
+- **Suspected small copies:** the end of the notebook lists songs that were uploaded at least `LATE_UPLOAD_YEARS` (default 1) year after release and have less than `SUSPECT_SHARE` (default 20%) of the median views of the artist's other songs. Often the label uploaded the song again and most plays are on an older copy. Check these in YouTube Music and add the real count to `csv/view_overrides.json`. Not every suspect is wrong: some are just less popular songs. If the views are right, add the song without `plays`, e.g. `"H8QKNfaPAio": {"song": "Fit For An Autopsy - Mask Maker"}`, so it isn't listed again.
 - **Obscure vs. hits:** the `N_SONGS` (default 10) songs with the fewest and the most views, on a log scale.
+  - Songs released less than `RECENT_MONTHS` (default 3) months ago are left out of the obscure list, because they haven't had time to collect views. If only the release year is known and the video was uploaded that year, the day after the upload counts as the release.
 - **Views by release date:** one dot per song plus the median per decade. With `EXCLUDE_UPLOAD_DATES = True`, songs whose release date is only the upload date are left out.
-- **Like/view ratio:** likes per 100 views, summed over all of an artist's songs. Only artists with at least `MIN_SONGS` songs (default 3) are ranked. Songs with hidden likes or a manual play count are left out.
+- **Like/view ratio:** likes per 100 views, summed over all of an artist's songs. Only artists with at least `MIN_SONGS` songs (default 3) are ranked. Songs with hidden likes are left out, and so are songs with a manual play count, because their likes belong to the small copy.
 - **Mainstream score:** each song gets 0–100 on a log scale of its views, from `SCORE_MIN_VIEWS` (1,000 views = 0) to `SCORE_MAX_VIEWS` (1 billion = 100), so every 10× more views adds about 17 points. The playlist score is the average, and the notebook also shows the most mainstream and most underground artists.
-- **View brackets:** set by `VIEW_EDGES` and `VIEW_LABELS`. The defaults are ≤ 10K, 10K–100K, 100K–1M, 1M–10M, 10M–100M and > 100M views.
+- **View brackets:** set by `VIEW_EDGES` and `VIEW_LABELS`. The defaults are ≤ 10K, 10K–100K, 100K–1M, 1M–10M, 10M–100M and > 100M views. Writes `csv/song_view_brackets.csv`.
 - The counts are a snapshot from the export. Re-export to update them.
 
 ### Albums (`07_albums.ipynb`)
@@ -205,7 +222,7 @@ filter_by_date(df, start="2026-10-01", column="Added To Playlist")    # added si
 - **Cherry-picked or whole albums:** how many albums you take 1, 2, 3, … songs from. Albums with `MANY_SONGS` (default 5) or more songs share one bar.
 - **Release types:** YouTube doesn't say whether a release is an album, an EP or a single, so the notebook takes the first of these that applies:
   1. a manual entry in `csv/release_overrides.json`;
-  2. the type of the artist's release group with the same name on MusicBrainz. The notebook finds the artist and fetches its whole discography in two or three requests, then caches the result per release in `csv/musicbrainz_release_types.json` (delete an entry to look it up again). Compilations and live albums get their own type. This needs a MusicBrainz contact, set up as for the genre notebook (see above). The first run takes a few seconds per artist, longer when MusicBrainz is busy, and can be stopped and resumed. Without a contact, or with `LOOKUP_RELEASE_TYPES = False`, only cached releases get a MusicBrainz type;
+  2. the type of the artist's release with the same name on [MusicBrainz](#musicbrainz). The notebook finds the artist and fetches their whole discography in two or three requests. Compilations and live albums get their own type. With `LOOKUP_RELEASE_TYPES = False`, only cached releases get a MusicBrainz type;
   3. "EP" in the album name;
   4. a release named like its only song in the playlist counts as a single (it could also be a title track);
   5. everything else counts as an album.
@@ -220,7 +237,7 @@ filter_by_date(df, start="2026-10-01", column="Added To Playlist")    # added si
     "Trivium | Bury Me With My Screams": {"part_of": "Struck Dead"}
   }
   ```
-- **Singles and title tracks:** YouTube lists a single as an album named like the song, and a title track looks the same. The release type tells them apart. Without one, a song counts as a title track only when another song from that album is in the playlist, and otherwise as "single or title track". Pre-release singles are sometimes switched off once the album is out, so adding such songs again from the album keeps the video working.
+- **Singles and title tracks:** YouTube lists a single as an album named like the song, and a title track looks the same. The release type tells them apart. Without one, a song counts as a title track only when another song from that album is in the playlist, and otherwise as "single or title track".
 
 ### Added to playlist (`08_added_to_playlist.ipynb`)
 
@@ -237,9 +254,9 @@ filter_by_date(df, start="2026-10-01", column="Added To Playlist")    # added si
 
 ## Further Information
 
-`.gitignore` ignores editor settings (`.vscode/`, `.idea/`), AI assistant files (`CLAUDE.md`, `AGENTS.md`, `.cursor/`, …), Python/Jupyter caches, `.env` and all `*.csv` files except `playlist.csv`, so the generated CSVs are not committed. The `.json` files in `csv/` are committed on purpose. The genre and release type caches save MusicBrainz lookups, which are slow because of the 1-second rate limit and because MusicBrainz is often busy (this may change if the files get too big). The override files contain manual work that can't be regenerated.
+`.gitignore` ignores editor settings (`.vscode/`, `.idea/`), AI assistant files (`CLAUDE.md`, `AGENTS.md`, `.cursor/`, …), Python/Jupyter caches, `.env` and all `*.csv` files except `playlist.csv`, so the generated CSVs are not committed. The `.json` files in `csv/` are committed on purpose: the two [MusicBrainz](#musicbrainz) caches save slow lookups, and the override files contain manual work that can't be regenerated. The caches may be left out later if they get too big.
 
-`VERSION` holds the project version. The notebooks send it to MusicBrainz as part of their name (`PlaylistScraper/<version>`).
+`VERSION` holds the project version. Notebooks 03 and 07 send it to MusicBrainz as part of their name (`PlaylistScraper/<version>`).
 
 ## License
 

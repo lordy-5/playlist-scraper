@@ -1,9 +1,10 @@
 {
   "patient sixty-seven": {"set": ["metalcore"]},
   "gore.": {"set": ["alternative metal", "metalcore"]},
-  "avoid": {"set": ["alternative rock"]},
   "soul harvester": {"set": ["thrash metal", "crossover thrash"]},
   "from this point on": {"set": ["nu metalcore"]},
+  "wurkt": {"set": ["nu metal", "alternative metal"]},
+  "no silence": {"set": ["alternative metal", "metalcore", "nu metal", "alternative rock"]},
 
   "trivium": {"remove": ["progressive metal"]},
   "machine head": {"remove": ["progressive metal", "heavy metal"]},
@@ -11,7 +12,7 @@
   "spite": {"remove": ["black metal"]},
   "insomnium": {"remove": ["neofolk"]},
   "bring me the horizon": {"remove": ["death metal", "pop rock", "electronic"]},
-  "motionless in white": {"remove": ["electronic", "hardcore"]},
+  "motionless in white": {"remove": ["electronic", "hardcore", "post-hardcore"]},
   "currents": {"remove": ["death metal", "deathcore", "heavy metal"]},
   "scar symmetry": {"remove": ["groove metal"]},
   "whitechapel": {"remove": ["alternative metal"]},
@@ -19,8 +20,17 @@
   "avenged sevenfold": {"remove": ["avant-garde metal"]},
   "cane hill": {"remove": ["heavy metal"], "add": ["nu metalcore"]},
   "devildriver": {"remove": ["heavy metal", "metalcore"]},
-  "august burns red": {"remove": ["heavy metal"]},
-  "slipknot": {"remove": ["heavy metal", "metalcore"]},
+  "august burns red": {"remove": ["heavy metal", "christian hardcore"], "add": ["christian metalcore"]},
+  "slipknot": {"remove": ["heavy metal", "metalcore", "alternative rock", "rock"]},
   "system of a down": {"remove": ["heavy metal"]},
-  "the black dahlia murder": {"remove": ["metalcore", "deathcore"]}
+  "the black dahlia murder": {"remove": ["metalcore", "deathcore"]},
+  "heaven shall burn": {"remove": ["deathcore"]},
+  "suicide silence": {"remove": ["metalcore"]},
+  "fit for a king": {"remove": ["hardcore"]},
+  "wage war": {"remove": ["hardcore"]},
+  "periphery": {"remove": ["alternative metal"]},
+  "the ghost inside": {"remove": ["post-hardcore"]},
+  "alpha wolf": {"remove": ["deathcore"]},
+  "sylosis": {"add": ["melodic death metal"]},
+  "rise against": {"remove": ["alternative/indie rock"], "add": ["alternative rock"]}
 }
