@@ -48,7 +48,7 @@ function downloadDataUrl(href, filename) {
 function exportToCSV(items, playlistId) {
   if (!items.length) return;
   const csvContent = [CSV_HEADERS.join(","), ...items.map(i => toCsvRow(i).join(","))].join("\n");
-  downloadDataUrl(encodeURI("data:text/csv;charset=utf-8," + csvContent), `playlist_${playlistId}.csv`);
+  downloadDataUrl("data:text/csv;charset=utf-8," + encodeURIComponent(csvContent), `playlist_${playlistId}.csv`);
 }
 
 function exportToJSON(items, playlistId) {
