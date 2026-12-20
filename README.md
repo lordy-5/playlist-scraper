@@ -120,18 +120,26 @@ This installs `ipykernel`, which is enough to run the notebooks in VS Code. To u
 2. Open the notebooks with `Youtube/Data-Science/` as the working directory, because all paths are relative (`csv/...`).
 3. Run any notebook. Each one loads `csv/playlist.csv` itself, so they can be run in any order. Deleted and private videos are left out, because YouTube no longer gives their title or artist.
 
-| Notebook | Contents | Writes |
-|---|---|---|
-| `01_artist_counts.ipynb` | Songs per artist, top 10 chart | `csv/artist_counts.csv` |
-| `02_first_letters.ipynb` | First letters of song titles, top 10 chart | `csv/song_first_letter_counts.csv` |
-| `03_genres.ipynb` | Genre lookup, genre buckets, filter examples, charts per bucket | `csv/genre_buckets/*.csv`, `csv/musicbrainz_artist_genres.json` |
-| `04_release_dates.ipynb` | Release date filtering, songs per year/decade, top artists in a date range | nothing |
-| `05_song_lengths.ipynb` | Total playlist length, average/median length, shortest and longest songs, songs per length bracket, average length per artist, median length per decade | `csv/song_length_brackets.csv` |
-| `06_popularity.ipynb` | Most obscure songs vs. biggest hits, views by release date, likes per 100 views per artist, mainstream score, songs per view bracket, lists of regional copies and suspected small copies | `csv/song_view_brackets.csv` |
-| `07_albums.ipynb` | Release types (album, EP, single) via MusicBrainz, top albums, songs per album (cherry-picked or whole albums), albums, EPs and singles per artist, release types of the top artists with several types, title tracks, special editions | `csv/album_counts.csv`, `csv/musicbrainz_release_types.json` |
-| `08_added_to_playlist.ipynb` | Playlist growth (songs added per month, size over time), discovery lag (how long after release songs were added), fastest adds and oldest finds, music age over time, new artists per month, binges | nothing |
+The notebooks:
+
+- [01 Artist counts](#artist-counts-01_artist_countsipynb)
+- [02 First letters](#first-letters-02_first_lettersipynb)
+- [03 Genres](#genres-03_genresipynb)
+- [04 Release dates](#release-dates-04_release_datesipynb)
+- [05 Song lengths](#song-lengths-05_song_lengthsipynb)
+- [06 Popularity](#popularity-06_popularityipynb)
+- [07 Albums](#albums-07_albumsipynb)
+- [08 Added to playlist](#added-to-playlist-08_added_to_playlistipynb)
 
 Notebooks 01–03 also work with CSVs exported by older versions of the scraper. So does 08, but it skips the sections that need release dates (discovery lag and music age). Notebooks 04–07 need the newer columns (release dates, durations, view counts, regions and albums), so they ask you to re-export if those are missing.
+
+### Artist counts (`01_artist_counts.ipynb`)
+
+Counts the songs per artist and charts the top 10. Writes `csv/artist_counts.csv`.
+
+### First letters (`02_first_letters.ipynb`)
+
+Counts the first letters of the song titles and charts the top 10. Writes `csv/song_first_letter_counts.csv`.
 
 ### Genres (`03_genres.ipynb`)
 
@@ -154,12 +162,15 @@ Notebooks 01–03 also work with CSVs exported by older versions of the scraper.
   - If you rename or remove a bucket, its old CSV in `csv/genre_buckets/` is deleted on the next run. Buckets with no songs are left out of the bucket chart.
   - Songs can be in several buckets. Within a bucket, each song appears only once.
   - `get_bucket_songs()` and `filter_by_genre_groups()` filter by one or more buckets.
+- **Output:** one CSV per bucket in `csv/genre_buckets/`.
 - **Which buckets are charted:** set `EXAMPLE_BUCKET`, `COMBINED_BUCKETS`, `PLOT_BUCKETS` and `PLOT_TERMS` in their cells.
   - Empty buckets are skipped with a message instead of an error, so the notebook works for playlists of any genre.
   - Bucket names that don't exist in `GENRE_FILTERS` are skipped with a warning.
 - **Failed lookups:** if MusicBrainz can't be reached or returns an error, that artist is skipped and retried on the next run. Failed lookups are not saved to the cache.
 
 ### Release dates (`04_release_dates.ipynb`)
+
+Charts the songs per release year and decade, and the top artists of a date range (`RANGE_START` and `RANGE_END`).
 
 `filter_by_date()` filters songs by a date range:
 
@@ -173,7 +184,8 @@ filter_by_date(df, start="2026-10-01", column="Added To Playlist")    # added si
 
 ### Song lengths (`05_song_lengths.ipynb`)
 
-- **Length brackets:** set by `BRACKET_EDGES` (in minutes) and `BRACKET_LABELS`. The default brackets are < 3, 3–4, 4–5, 5–6, 6–8 and > 8 minutes. Each bracket includes its upper edge, so a song of exactly 3:00 counts as "< 3 min".
+- **Summary:** total playlist length, average and median song length, and the 5 shortest and longest songs.
+- **Length brackets:** set by `BRACKET_EDGES` (in minutes) and `BRACKET_LABELS`. The default brackets are < 3, 3–4, 4–5, 5–6, 6–8 and > 8 minutes. Each bracket includes its upper edge, so a song of exactly 3:00 counts as "< 3 min". Writes `csv/song_length_brackets.csv`.
 - **Average per artist:** only artists with at least `MIN_SONGS` songs (default 5) are ranked, so one long song doesn't decide the ranking.
 - **Length per decade:** uses the median, so a few very long songs don't skew a decade.
 - Songs without a duration (deleted or private videos) are left out, and the notebook prints how many.
@@ -194,7 +206,7 @@ filter_by_date(df, start="2026-10-01", column="Added To Playlist")    # added si
 - **Views by release date:** one dot per song plus the median per decade. With `EXCLUDE_UPLOAD_DATES = True`, songs whose release date is only the upload date are left out.
 - **Like/view ratio:** likes per 100 views, summed over all of an artist's songs. Only artists with at least `MIN_SONGS` songs (default 3) are ranked. Songs with hidden likes or a manual play count are left out.
 - **Mainstream score:** each song gets 0–100 on a log scale of its views, from `SCORE_MIN_VIEWS` (1,000 views = 0) to `SCORE_MAX_VIEWS` (1 billion = 100), so every 10× more views adds about 17 points. The playlist score is the average, and the notebook also shows the most mainstream and most underground artists.
-- **View brackets:** set by `VIEW_EDGES` and `VIEW_LABELS`. The defaults are ≤ 10K, 10K–100K, 100K–1M, 1M–10M, 10M–100M and > 100M views.
+- **View brackets:** set by `VIEW_EDGES` and `VIEW_LABELS`. The defaults are ≤ 10K, 10K–100K, 100K–1M, 1M–10M, 10M–100M and > 100M views. Writes `csv/song_view_brackets.csv`.
 - The counts are a snapshot from the export. Re-export to update them.
 
 ### Albums (`07_albums.ipynb`)
