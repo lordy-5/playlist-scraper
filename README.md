@@ -200,7 +200,7 @@ filter_by_date(df, start="2026-10-01", column="Added To Playlist")    # added si
 ### Albums (`07_albums.ipynb`)
 
 - **Which songs count:** only auto-generated `- Topic` videos have an album. Other videos are left out, and the notebook prints how many.
-- **Editions:** "Toxicity (Deluxe Edition)" and "Toxicity" count as one album. A bracketed suffix with one of the words in `EDITION_WORDS` (deluxe, remaster, anniversary, …) marks an edition. Songs from special editions are listed in their own section.
+- **Editions:** "Toxicity (Deluxe Edition)" and "Toxicity" count as one album, and so do names that differ only in capitalization. A bracketed suffix with one of the words in `EDITION_WORDS` (deluxe, remaster, anniversary, …) marks an edition. Songs from special editions are listed in their own section.
 - **Top albums and albums per artist:** the `TOP_N` (default 20) albums with the most songs, and the artists with songs from the most different albums.
 - **Cherry-picked or whole albums:** how many albums you take 1, 2, 3, … songs from. Albums with `MANY_SONGS` (default 5) or more songs share one bar.
 - **Release types:** YouTube doesn't say whether a release is an album, an EP or a single, so the notebook takes the first of these that applies:
