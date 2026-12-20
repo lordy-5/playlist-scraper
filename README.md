@@ -62,7 +62,7 @@ If you change a file in `js/`, hard-reload the page (Ctrl+Shift+R). Otherwise th
 | `Index` | Position in the playlist |
 | `Title` | Video title |
 | `Video ID` | YouTube video ID |
-| `Channel` | Channel of the video. Auto-generated music videos use `<Artist> - Topic` |
+| `Channel` | Channel of the video. Auto-generated music videos use `<Artist> - Topic`. `Unknown` for deleted or private videos |
 | `Added To Playlist` | Date the song was added to the playlist |
 | `URL` | Link to the video |
 | `Video Published` | Date the video was uploaded |
@@ -118,7 +118,7 @@ This installs `ipykernel`, which is enough to run the notebooks in VS Code. To u
 
 1. Save the CSV export as `Youtube/Data-Science/csv/playlist.csv`.
 2. Open the notebooks with `Youtube/Data-Science/` as the working directory, because all paths are relative (`csv/...`).
-3. Run any notebook. Each one loads `csv/playlist.csv` itself, so they can be run in any order.
+3. Run any notebook. Each one loads `csv/playlist.csv` itself, so they can be run in any order. Deleted and private videos are left out, because YouTube no longer gives their title or artist.
 
 | Notebook | Contents | Writes |
 |---|---|---|

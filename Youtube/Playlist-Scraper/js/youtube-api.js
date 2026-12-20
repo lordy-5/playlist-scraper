@@ -58,7 +58,8 @@ function toPlaylistItem(item, index) {
     index,
     title: item.snippet.title,
     videoId: item.contentDetails?.videoId || item.snippet.resourceId?.videoId,
-    channelTitle: item.snippet.videoOwnerChannelTitle || item.snippet.channelTitle || "Unknown",
+    // missing for deleted and private videos. snippet.channelTitle is no fallback: it is the playlist owner, not the artist
+    channelTitle: item.snippet.videoOwnerChannelTitle || "Unknown",
     // snippet.publishedAt on a playlist item is when it was added to the playlist
     addedAt: toDate(item.snippet.publishedAt),
     videoPublishedAt,
