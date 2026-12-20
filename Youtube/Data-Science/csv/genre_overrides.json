@@ -4,6 +4,8 @@
   "avoid": {"set": ["alternative rock"]},
   "soul harvester": {"set": ["thrash metal", "crossover thrash"]},
   "from this point on": {"set": ["nu metalcore"]},
+  "wurkt": {"set": ["nu metal", "alternative metal"]},
+  "no silence": {"set": ["alternative metal", "metalcore", "nu metal", "alternative rock"]},
 
   "trivium": {"remove": ["progressive metal"]},
   "machine head": {"remove": ["progressive metal", "heavy metal"]},
