@@ -169,7 +169,7 @@ filter_by_date(df, end="1999", exclude_upload_dates=True)             # before 2
 filter_by_date(df, start="2026-10-01", column="Added To Playlist")    # added since October 2026
 ```
 
-`start` and `end` are inclusive. A year as `end` covers the whole year.
+`start` and `end` are inclusive and can be a year, a month (`"2019-06"`, `"June 2019"`) or a day. A year or month as `end` counts completely. Write days as `YYYY-MM-DD`.
 
 ### Song lengths (`05_song_lengths.ipynb`)
 
