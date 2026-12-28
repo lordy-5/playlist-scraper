@@ -1,0 +1,23 @@
+{
+  "soreption": {
+    "confirmed": true,
+    "country": "SE",
+    "id": "f6cb4b5f-7d46-4fb0-b409-78e6267d6092",
+    "note": "Swedish technical death metal",
+    "same_name": 1
+  },
+  "summoning the lich": {
+    "confirmed": true,
+    "country": "US",
+    "id": "95637b3f-16cd-4842-bcfa-60a4013adf5e",
+    "note": "",
+    "same_name": 1
+  },
+  "the faceless": {
+    "confirmed": true,
+    "country": "US",
+    "id": "28df1bc6-60e4-4423-9c7d-c0e7466b9300",
+    "note": "American technical death metal band",
+    "same_name": 2
+  }
+}
