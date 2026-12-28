@@ -1,13 +1,13 @@
 # Playlist-Scraper
 
-Export a YouTube playlist to CSV/JSON, then analyze it with Jupyter notebooks: top artists, first letters of song titles, genres (via MusicBrainz), release dates, song lengths, popularity (views and likes), albums and how the playlist grew.
+Export a YouTube playlist to CSV/JSON, then analyze it with Jupyter notebooks: top artists, first letters of song titles, genres (via MusicBrainz), release dates, song lengths, popularity (views and likes), albums, how the playlist grew and which countries the artists come from.
 
 The project has two parts that are connected only by the exported CSV file:
 
 | Part | Folder | What it does |
 |---|---|---|
 | Scraper | `Youtube/Playlist-Scraper/` | Static web page that fetches a playlist through the YouTube Data API v3 and exports it |
-| Analysis | `Youtube/Data-Science/` | Eight pandas/matplotlib notebooks that read the export |
+| Analysis | `Youtube/Data-Science/` | Nine pandas/matplotlib notebooks that read the export |
 
 ### Note: view counts are often far too low
 
@@ -130,24 +130,25 @@ The notebooks:
 - [06 Popularity](#popularity-06_popularityipynb)
 - [07 Albums](#albums-07_albumsipynb)
 - [08 Added to playlist](#added-to-playlist-08_added_to_playlistipynb)
+- [09 Countries](#countries-09_countriesipynb)
 
-Notebooks 01–03 also work with CSVs exported by older versions of the scraper. So does 08, but it skips the sections that need release dates (discovery lag and music age). Notebooks 04–07 need the newer columns (release dates, durations, view counts, regions and albums), so they ask you to re-export if those are missing.
+Notebooks 01–03 and 09 also work with CSVs exported by older versions of the scraper. So does 08, but it skips the sections that need release dates (discovery lag and music age). Notebooks 04–07 need the newer columns (release dates, durations, view counts, regions and albums), so they ask you to re-export if those are missing.
 
 ### MusicBrainz
 
-[Genres](#genres-03_genresipynb) (03) and [Albums](#albums-07_albumsipynb) (07) look up data on [MusicBrainz](https://musicbrainz.org/doc/MusicBrainz_API), a free music database: 03 gets each artist's genres, 07 finds out whether a release is an album, an EP or a single. The other notebooks don't need it.
+[Genres](#genres-03_genresipynb) (03), [Albums](#albums-07_albumsipynb) (07) and [Countries](#countries-09_countriesipynb) (09) look up data on [MusicBrainz](https://musicbrainz.org/doc/MusicBrainz_API), a free music database: 03 gets each artist's genres, 07 finds out whether a release is an album, an EP or a single, and 09 gets each artist's country. The other notebooks don't need it.
 
-- **Contact:** MusicBrainz asks API clients for contact information (an email address or a website). Set yours once for both notebooks:
+- **Contact:** MusicBrainz asks API clients for contact information (an email address or a website). Set yours once for all three notebooks:
   ```bash
   cd Youtube/Data-Science
   cp .env.example .env
   ```
   Then put your contact in `.env` as `MUSICBRAINZ_CONTACT=...`. The `.env` file is ignored by git, so your contact is sent to MusicBrainz but never ends up in the repo. The `MUSICBRAINZ_CONTACT` environment variable works too and takes priority over `.env`.
-- **Without a contact:** both notebooks still use the results that are already cached. 03 stops with an error when it needs to look up new artists; 07 works out the type of new releases without MusicBrainz.
+- **Without a contact:** the notebooks still use the results that are already cached. 03 stops with an error when it needs to look up new artists; 07 works out the type of new releases without MusicBrainz; 09 leaves new artists without a country.
 - **Speed:** requests are spaced about 1 second apart to respect the rate limit, so the first run takes a few minutes, longer when MusicBrainz is busy. The lookup can be stopped at any time; the next run continues where it stopped.
-- **Failed lookups:** when MusicBrainz is busy or can't be reached, each request is retried for up to 2 minutes. If it still fails, the lookup is skipped and tried again on the next run.
-- **Cache:** results are saved in `csv/musicbrainz_artist_genres.json` (03) and `csv/musicbrainz_release_types.json` (07), so later runs only look up what's new. Artists and releases that MusicBrainz doesn't have are saved too. Delete an entry from the file to look it up again.
-- **Manual fixes:** `csv/genre_overrides.json` (03) and `csv/release_overrides.json` (07) correct wrong or missing results. They are applied on top of the cache, so the fixes survive a fresh lookup. The sections of the two notebooks explain the entries.
+- **Failed lookups:** when MusicBrainz is busy or can't be reached, each request is retried for up to 2 minutes. If it still fails, the lookup is skipped and tried again on the next run. 09 stops after 3 failed artists in a row, because MusicBrainz is then most likely down or overloaded.
+- **Cache:** results are saved in `csv/musicbrainz_artist_genres.json` (03), `csv/musicbrainz_release_types.json` (07) and `csv/musicbrainz_artist_countries.json` (09), so later runs only look up what's new. Artists and releases that MusicBrainz doesn't have are saved too. Delete an entry from the file to look it up again.
+- **Manual fixes:** `csv/genre_overrides.json` (03), `csv/release_overrides.json` (07) and `csv/country_overrides.json` (09) correct wrong or missing results. They are applied on top of the cache, so the fixes survive a fresh lookup. The sections of the three notebooks explain the entries.
 
 ### Artist counts (`01_artist_counts.ipynb`)
 
@@ -252,11 +253,20 @@ filter_by_date(df, start="2026-10-01", column="Added To Playlist")    # added si
 - The date is the day a song was added, in UTC. A song that was removed and added again counts on the day it was added last.
 - Days are shown as `DD.MM.YYYY`. Change `DATE_FORMAT` in the setup cell for another format.
 
+### Countries (`09_countries.ipynb`)
+
+- **Lookup:** YouTube doesn't say where an artist is from, so the country comes from [MusicBrainz](#musicbrainz). It is usually where a band was founded or is based, not necessarily where every member was born.
+- **Artists with the same name:** many names are used by several artists. If they aren't all from the same country, the notebook takes the one that released an album from the playlist. If that doesn't settle it, MusicBrainz's first result is used and the artist is listed under "Artists to check". Albums are only known for `- Topic` videos in exports of the current scraper.
+- **Songs and artists per country:** a table of all countries and a chart of the `TOP_N` (default 15) countries with the most songs. Writes `csv/country_counts.csv`.
+- **Top artists per country:** the `ARTISTS_PER_COUNTRY` (default 5) artists with the most songs from each country.
+- **Artists to check:** artists without a country, which are missing from the charts, and artists whose name is shared. The second list links to the MusicBrainz page that was used.
+- **Manual fixes:** `csv/country_overrides.json` maps artist names (without `- Topic`, case doesn't matter) to two-letter country codes. `null` means "no single country": the artist is left out and not looked up.
+
 ## Further Information
 
-`.gitignore` ignores editor settings (`.vscode/`, `.idea/`), AI assistant files (`CLAUDE.md`, `AGENTS.md`, `.cursor/`, …), Python/Jupyter caches, `.env` and all `*.csv` files except `playlist.csv`, so the generated CSVs are not committed. The `.json` files in `csv/` are committed on purpose: the two [MusicBrainz](#musicbrainz) caches save slow lookups, and the override files contain manual work that can't be regenerated. The caches may be left out later if they get too big.
+`.gitignore` ignores editor settings (`.vscode/`, `.idea/`), AI assistant files (`CLAUDE.md`, `AGENTS.md`, `.cursor/`, …), Python/Jupyter caches, `.env` and all `*.csv` files except `playlist.csv`, so the generated CSVs are not committed. The `.json` files in `csv/` are committed on purpose: the three [MusicBrainz](#musicbrainz) caches save slow lookups, and the override files contain manual work that can't be regenerated. The caches may be left out later if they get too big.
 
-`VERSION` holds the project version. Notebooks 03 and 07 send it to MusicBrainz as part of their name (`PlaylistScraper/<version>`).
+`VERSION` holds the project version. Notebooks 03, 07 and 09 send it to MusicBrainz as part of their name (`PlaylistScraper/<version>`).
 
 ## License
 

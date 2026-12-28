@@ -1,0 +1,723 @@
+{
+  "after the burial": {
+    "confirmed": true,
+    "country": "US",
+    "id": "6dd9b71e-2e2f-4a66-bfce-5e820589b390",
+    "note": "",
+    "same_name": 1
+  },
+  "allt": {
+    "confirmed": true,
+    "country": "SE",
+    "id": "bd25b4a6-09ee-4c88-96f3-04464e36c2e5",
+    "note": "",
+    "same_name": 1
+  },
+  "alpha wolf": {
+    "confirmed": true,
+    "country": "AU",
+    "id": "ea89deb6-10f0-4c85-bf32-cc1102dc8d58",
+    "note": "Australian metalcore band",
+    "same_name": 2
+  },
+  "amon amarth": {
+    "confirmed": true,
+    "country": "SE",
+    "id": "5b687684-ad34-4a9f-b425-0e7aa81fbd38",
+    "note": "Swedish melodic death metal",
+    "same_name": 1
+  },
+  "annisokay": {
+    "confirmed": true,
+    "country": "DE",
+    "id": "2a64bd71-6d43-4b62-8b6b-835b083cd1f4",
+    "note": "",
+    "same_name": 1
+  },
+  "architects": {
+    "confirmed": true,
+    "country": "GB",
+    "id": "05dffdbe-dc6e-4c8d-a075-50a09c4cb45c",
+    "note": "British metal band",
+    "same_name": 2
+  },
+  "august burns red": {
+    "confirmed": true,
+    "country": "US",
+    "id": "5bac9b4f-2f1c-4d39-8d11-231d5b6650ce",
+    "note": "US metalcore band",
+    "same_name": 1
+  },
+  "avoid": {
+    "confirmed": true,
+    "country": "US",
+    "id": "50ade67c-111a-4295-8577-d07953f64454",
+    "note": "metalcore band from Seattle",
+    "same_name": 8
+  },
+  "axty": {
+    "confirmed": true,
+    "country": "BR",
+    "id": "f90c6156-d4d5-440f-a932-bc11fdde87ea",
+    "note": "Brazilian metalcore band",
+    "same_name": 1
+  },
+  "bleed from within": {
+    "confirmed": true,
+    "country": "GB",
+    "id": "385d80ab-cf87-46ed-b4c9-3ea8942993ef",
+    "note": "",
+    "same_name": 1
+  },
+  "bloodred hourglass": {
+    "confirmed": true,
+    "country": "FI",
+    "id": "42004a2e-4066-4556-ba62-f88b9753f93d",
+    "note": "",
+    "same_name": 1
+  },
+  "bloodsimple": {
+    "confirmed": true,
+    "country": "US",
+    "id": "66fe70e3-295b-47f0-81a8-9d06bd77cd44",
+    "note": "",
+    "same_name": 3
+  },
+  "breakdown of sanity": {
+    "confirmed": true,
+    "country": "CH",
+    "id": "a4fb1386-45e7-4c85-a8a5-396060f6ec66",
+    "note": "",
+    "same_name": 1
+  },
+  "bring me the horizon": {
+    "confirmed": true,
+    "country": "GB",
+    "id": "074e3847-f67f-49f9-81f1-8c8cea147e8e",
+    "note": "",
+    "same_name": 1
+  },
+  "caliban": {
+    "confirmed": true,
+    "country": "DE",
+    "id": "7bace718-5f56-4311-9568-e46a70830605",
+    "note": "German metalcore band",
+    "same_name": 7
+  },
+  "cane hill": {
+    "confirmed": true,
+    "country": "US",
+    "id": "89254fcc-91d8-46f9-a861-f0e91333ec70",
+    "note": "nu metal band",
+    "same_name": 1
+  },
+  "chevelle": {
+    "confirmed": true,
+    "country": "US",
+    "id": "8456e9f7-debf-4579-a86c-33a325a35d2d",
+    "note": "",
+    "same_name": 1
+  },
+  "children of bodom": {
+    "confirmed": true,
+    "country": "FI",
+    "id": "f57e14e4-b030-467c-b202-539453f504ec",
+    "note": "Finnish melodic death metal band",
+    "same_name": 1
+  },
+  "crypt sermon": {
+    "confirmed": true,
+    "country": "US",
+    "id": "7e166d62-ff82-43f5-a2e7-c4cb6b71751c",
+    "note": "US epic doom metal band",
+    "same_name": 1
+  },
+  "crystal lake": {
+    "confirmed": true,
+    "country": "JP",
+    "id": "08b5a32a-6428-4779-810d-43f99483d06d",
+    "note": "Japanese metalcore band",
+    "same_name": 9
+  },
+  "currents": {
+    "confirmed": true,
+    "country": "US",
+    "id": "b7e442b4-30cd-4bd2-9238-032e74f7807d",
+    "note": "metalcore",
+    "same_name": 5
+  },
+  "dark tranquillity": {
+    "confirmed": true,
+    "country": "SE",
+    "id": "9d30e408-1559-448b-b491-2f8de1583ccf",
+    "note": "",
+    "same_name": 2
+  },
+  "daylight dies": {
+    "confirmed": true,
+    "country": "US",
+    "id": "3b5c4551-428a-4167-9922-bf015c1a4931",
+    "note": "",
+    "same_name": 2
+  },
+  "decapitated": {
+    "confirmed": true,
+    "country": "PL",
+    "id": "bfef61c6-53c0-4a12-9a42-1411111e7402",
+    "note": "Polish death metal",
+    "same_name": 1
+  },
+  "devildriver": {
+    "confirmed": true,
+    "country": "US",
+    "id": "1aded574-9e16-4648-861a-24fd6f1c309e",
+    "note": "",
+    "same_name": 1
+  },
+  "downswing": {
+    "confirmed": true,
+    "country": "US",
+    "id": "6548ec34-1f66-4f1a-ad4b-da75388e7b39",
+    "note": "",
+    "same_name": 1
+  },
+  "draconian": {
+    "confirmed": true,
+    "country": "SE",
+    "id": "54d76201-3b30-4722-978f-2abdd62e88dd",
+    "note": "Swedish gothic doom metal band",
+    "same_name": 4
+  },
+  "dry kill logic": {
+    "confirmed": true,
+    "country": "US",
+    "id": "f6d27ed9-e67f-4dde-8c3e-8d6feda8e37e",
+    "note": "",
+    "same_name": 1
+  },
+  "elwood stray": {
+    "confirmed": true,
+    "country": "DE",
+    "id": "951a944e-b471-4ab4-968a-084d575a88be",
+    "note": "",
+    "same_name": 1
+  },
+  "endless array": {
+    "confirmed": true,
+    "country": null,
+    "id": "9a352b6e-fd54-4f0d-87ef-17bf83d2a2c0",
+    "note": "",
+    "same_name": 1
+  },
+  "enforced": {
+    "confirmed": true,
+    "country": "US",
+    "id": "ee7c0013-039b-43c6-a956-81d8ad3b9605",
+    "note": "crossover thrash",
+    "same_name": 2
+  },
+  "entheos": {
+    "confirmed": true,
+    "country": "US",
+    "id": "1f3ecbc5-21ca-4ce0-bed9-183fce1b03cf",
+    "note": "US technical death metal band",
+    "same_name": 3
+  },
+  "erra": {
+    "confirmed": true,
+    "country": "US",
+    "id": "5c14e10e-735e-4108-a8a5-74d8771672da",
+    "note": "progressive metalcore band from Alabama",
+    "same_name": 2
+  },
+  "fit for a king": {
+    "confirmed": true,
+    "country": "US",
+    "id": "6eaab7b4-f2cb-4c80-9b36-7e7d5c2fa8c5",
+    "note": "US metalcore",
+    "same_name": 1
+  },
+  "fit for an autopsy": {
+    "confirmed": true,
+    "country": "US",
+    "id": "4d884695-d088-40d7-92e7-1f48470bb9fa",
+    "note": "",
+    "same_name": 1
+  },
+  "fleshgod apocalypse": {
+    "confirmed": true,
+    "country": "IT",
+    "id": "48cb4248-889d-45ed-8462-acb29c002a8d",
+    "note": "Italian death metal",
+    "same_name": 1
+  },
+  "from this point on": {
+    "confirmed": true,
+    "country": "US",
+    "id": "25ec87da-84e4-464a-8187-946e8b686360",
+    "note": "",
+    "same_name": 1
+  },
+  "gore.": {
+    "confirmed": true,
+    "country": "US",
+    "id": "f5d4e4ae-90b8-4b30-aa74-a9bf36170bd4",
+    "note": "US rock",
+    "same_name": 1
+  },
+  "gorepig": {
+    "confirmed": true,
+    "country": "US",
+    "id": "a41d6489-07c9-4f88-93cd-bb0d1eb693d6",
+    "note": "",
+    "same_name": 1
+  },
+  "half me": {
+    "confirmed": true,
+    "country": "DE",
+    "id": "963fa0ee-ceeb-4dbb-abcf-6b85cdc0a3ec",
+    "note": "",
+    "same_name": 1
+  },
+  "heaven shall burn": {
+    "confirmed": true,
+    "country": "DE",
+    "id": "d044577e-aa22-43b7-ab29-cabee5f6643c",
+    "note": "German Metalcore",
+    "same_name": 1
+  },
+  "high on fire": {
+    "confirmed": true,
+    "country": "US",
+    "id": "720249d5-62c5-4679-8ead-dcda3329d6e7",
+    "note": "",
+    "same_name": 1
+  },
+  "hillhaven": {
+    "confirmed": true,
+    "country": "US",
+    "id": "e19b9c59-a962-4812-8b31-03f4918fec63",
+    "note": "",
+    "same_name": 1
+  },
+  "hollow front": {
+    "confirmed": true,
+    "country": "US",
+    "id": "6bb86e57-5e85-4669-9d64-210a755a8900",
+    "note": "",
+    "same_name": 1
+  },
+  "ill niño": {
+    "confirmed": true,
+    "country": "US",
+    "id": "91e2e08f-abd7-44d6-9a84-b8a4afa8a265",
+    "note": "English/Spanish metalcore",
+    "same_name": 2
+  },
+  "insomnium": {
+    "confirmed": true,
+    "country": "FI",
+    "id": "c1f8e226-75ea-4fe6-83ce-59c122bcbca4",
+    "note": "Finnish melodic death metal band",
+    "same_name": 2
+  },
+  "invent animate": {
+    "confirmed": true,
+    "country": "US",
+    "id": "af3fd27c-c59f-4eb7-9303-042ee3eef006",
+    "note": "metalcore",
+    "same_name": 1
+  },
+  "katatonia": {
+    "confirmed": true,
+    "country": "SE",
+    "id": "61ed9c9c-79eb-4e8f-8015-bd599ac0ab49",
+    "note": "Swedish metal band",
+    "same_name": 1
+  },
+  "khemmis": {
+    "confirmed": true,
+    "country": "US",
+    "id": "425780ef-6214-41cb-a867-4a3aafd4c6e3",
+    "note": "doom metal band from Denver, Colorado",
+    "same_name": 1
+  },
+  "kill the lights": {
+    "confirmed": true,
+    "country": "US",
+    "id": "ae61d16f-b39f-43ff-9207-aee008c3a16c",
+    "note": "US/UK rock/metal supergroup",
+    "same_name": 2
+  },
+  "lamb of god": {
+    "confirmed": true,
+    "country": "US",
+    "id": "298909e4-ebcb-47b8-95e9-cc53b087fc65",
+    "note": "American metal",
+    "same_name": 1
+  },
+  "like moths to flames": {
+    "confirmed": true,
+    "country": "US",
+    "id": "6f0777a9-50f2-4577-966d-de0943b0b766",
+    "note": "",
+    "same_name": 1
+  },
+  "lord of the lost": {
+    "confirmed": true,
+    "country": "DE",
+    "id": "8cf95123-5023-4257-933e-4d7ebbc5d8a2",
+    "note": "",
+    "same_name": 1
+  },
+  "machine head": {
+    "confirmed": true,
+    "country": "US",
+    "id": "22a1f4d7-81ff-4216-ac06-3387da6bc118",
+    "note": "US thrash metal band from Oakland, CA",
+    "same_name": 5
+  },
+  "marianas rest": {
+    "confirmed": true,
+    "country": "FI",
+    "id": "28091a29-d11e-4fbe-a774-380daa0f7cfb",
+    "note": "",
+    "same_name": 1
+  },
+  "misery signals": {
+    "confirmed": true,
+    "country": "US",
+    "id": "0b0b523f-e9d5-4f18-919c-ebf084a58c26",
+    "note": "",
+    "same_name": 1
+  },
+  "monuments": {
+    "confirmed": true,
+    "country": "GB",
+    "id": "3bdd932d-f442-451a-93f6-286d2bb8075d",
+    "note": "UK metal band",
+    "same_name": 5
+  },
+  "motionless in white": {
+    "confirmed": true,
+    "country": "US",
+    "id": "1c5b9bd6-76e8-4fe7-a6df-3bc0b5a452cc",
+    "note": "",
+    "same_name": 1
+  },
+  "mudvayne": {
+    "confirmed": true,
+    "country": "US",
+    "id": "f1c8da15-b408-4149-b863-f1cbe9971f19",
+    "note": "",
+    "same_name": 1
+  },
+  "my enemies & i": {
+    "confirmed": true,
+    "country": null,
+    "id": "211824c6-5d3e-4e58-bba2-3ac41a8b60a2",
+    "note": "",
+    "same_name": 1
+  },
+  "nightwish": {
+    "confirmed": true,
+    "country": "FI",
+    "id": "00a9f935-ba93-4fc8-a33a-993abe9c936b",
+    "note": "Finnish symphonic metal",
+    "same_name": 2
+  },
+  "no silence": {
+    "confirmed": true,
+    "country": "US",
+    "id": "cb7e82f6-3dfa-417a-811b-dff08026a19b",
+    "note": "Hard Rock/Metal Band",
+    "same_name": 2
+  },
+  "orbit culture": {
+    "confirmed": true,
+    "country": "SE",
+    "id": "c4f8b170-36cf-4774-bbe9-8d93d204a681",
+    "note": "melodic death metal/groove metal",
+    "same_name": 1
+  },
+  "our mirage": {
+    "confirmed": true,
+    "country": "DE",
+    "id": "4eb12dee-d133-4b8d-a0cd-91ee3f2e9187",
+    "note": "",
+    "same_name": 1
+  },
+  "paleface swiss": {
+    "confirmed": true,
+    "country": "CH",
+    "id": "6be0e54b-d3ff-4c17-b7e6-f82d0f624a47",
+    "note": "",
+    "same_name": 1
+  },
+  "parasite inc.": {
+    "confirmed": true,
+    "country": "DE",
+    "id": "2e0fe7d5-89aa-46a8-9857-aa99d06abb2b",
+    "note": "",
+    "same_name": 1
+  },
+  "parkway drive": {
+    "confirmed": true,
+    "country": "AU",
+    "id": "a436dd02-0549-4c91-b608-df451217fdeb",
+    "note": "",
+    "same_name": 1
+  },
+  "patient sixty-seven": {
+    "confirmed": true,
+    "country": "AU",
+    "id": "14fdd6b6-99f7-444c-b178-57aa1c3df6da",
+    "note": "",
+    "same_name": 1
+  },
+  "periphery": {
+    "confirmed": true,
+    "country": "US",
+    "id": "a0cef17a-4574-44f4-9f97-fd068615dac6",
+    "note": "US progressive metal band",
+    "same_name": 2
+  },
+  "polaris": {
+    "confirmed": true,
+    "country": "AU",
+    "id": "6ffb7be4-0a53-4014-853d-83790cd5e091",
+    "note": "Australian metalcore band",
+    "same_name": 23
+  },
+  "psycroptic": {
+    "confirmed": true,
+    "country": "AU",
+    "id": "e984de0f-7744-4f87-ac42-bed48b920842",
+    "note": "",
+    "same_name": 1
+  },
+  "rise against": {
+    "confirmed": true,
+    "country": "US",
+    "id": "606bf117-494f-4864-891f-09d63ff6aa4b",
+    "note": "",
+    "same_name": 1
+  },
+  "saltatio mortis": {
+    "confirmed": true,
+    "country": "DE",
+    "id": "d3201290-2791-4b2c-9d79-62eb6240e742",
+    "note": "",
+    "same_name": 1
+  },
+  "saturnus": {
+    "confirmed": true,
+    "country": "DK",
+    "id": "b1453649-6ff6-44bf-a71c-9e6062298c7e",
+    "note": "Danish doom metal band from Copenhagen",
+    "same_name": 3
+  },
+  "scar symmetry": {
+    "confirmed": true,
+    "country": "SE",
+    "id": "b9a20306-a4f5-4d3c-8680-e9cdc7e3af5b",
+    "note": "",
+    "same_name": 1
+  },
+  "shadow of intent": {
+    "confirmed": true,
+    "country": "US",
+    "id": "e49da23b-5624-49a8-8351-5a43b2d3d4e8",
+    "note": "",
+    "same_name": 1
+  },
+  "showing teeth": {
+    "confirmed": true,
+    "country": "US",
+    "id": "4af64db6-0182-4538-800c-bece70ae3a2a",
+    "note": "",
+    "same_name": 1
+  },
+  "silent planet": {
+    "confirmed": true,
+    "country": "US",
+    "id": "c62afc98-8596-4532-a1dd-bc1a595c927e",
+    "note": "metalcore band",
+    "same_name": 1
+  },
+  "silent theory": {
+    "confirmed": true,
+    "country": "US",
+    "id": "1293f8be-8909-4bf5-b10d-5bf6908f731b",
+    "note": "",
+    "same_name": 1
+  },
+  "slipknot": {
+    "confirmed": true,
+    "country": "US",
+    "id": "a466c2a2-6517-42fb-a160-1087c3bafd9f",
+    "note": "US metal band",
+    "same_name": 2
+  },
+  "soilwork": {
+    "confirmed": true,
+    "country": "SE",
+    "id": "d8d1b067-78bb-4db7-8f91-db2ff9a83ee5",
+    "note": "",
+    "same_name": 1
+  },
+  "soreption": {
+    "confirmed": true,
+    "country": "SE",
+    "id": "f6cb4b5f-7d46-4fb0-b409-78e6267d6092",
+    "note": "Swedish technical death metal",
+    "same_name": 1
+  },
+  "soul harvester": {
+    "confirmed": true,
+    "country": null,
+    "id": "4ad3baaf-2791-4cbd-8e58-084e7fca9791",
+    "note": "metal",
+    "same_name": 1
+  },
+  "spite": {
+    "confirmed": true,
+    "country": "US",
+    "id": "f5561204-f49d-4e30-a6ff-7ed37877c4b5",
+    "note": "US, Bay Area, deathcore band",
+    "same_name": 7
+  },
+  "starset": {
+    "confirmed": true,
+    "country": "US",
+    "id": "edf078bd-ab50-477a-9e3d-f4c0c1d3470b",
+    "note": "",
+    "same_name": 1
+  },
+  "stick to your guns": {
+    "confirmed": true,
+    "country": "US",
+    "id": "07ef6bdd-20c8-4f2b-ac87-463f65b90768",
+    "note": "",
+    "same_name": 1
+  },
+  "suicide silence": {
+    "confirmed": true,
+    "country": "US",
+    "id": "4fd53e84-ffa1-4434-9146-3fab25ece7e0",
+    "note": "",
+    "same_name": 1
+  },
+  "summoning the lich": {
+    "confirmed": true,
+    "country": "US",
+    "id": "95637b3f-16cd-4842-bcfa-60a4013adf5e",
+    "note": "",
+    "same_name": 1
+  },
+  "swallow the sun": {
+    "confirmed": true,
+    "country": "FI",
+    "id": "0f6df3f2-01f5-4d9a-a047-a76c907d7b66",
+    "note": "",
+    "same_name": 1
+  },
+  "sylosis": {
+    "confirmed": true,
+    "country": "GB",
+    "id": "114f8840-8704-4b70-9673-904d60ecadc8",
+    "note": "",
+    "same_name": 1
+  },
+  "system of a down": {
+    "confirmed": true,
+    "country": "US",
+    "id": "cc0b7089-c08d-4c10-b6b0-873582c17fd6",
+    "note": "",
+    "same_name": 1
+  },
+  "the black dahlia murder": {
+    "confirmed": true,
+    "country": "US",
+    "id": "21f3573f-10cf-44b3-aeaa-26cccd8448b5",
+    "note": "American melodic death metal",
+    "same_name": 1
+  },
+  "the dillinger escape plan": {
+    "confirmed": true,
+    "country": "US",
+    "id": "1bc41dff-5397-4c53-bb50-469d2c277197",
+    "note": "",
+    "same_name": 1
+  },
+  "the faceless": {
+    "confirmed": true,
+    "country": "US",
+    "id": "28df1bc6-60e4-4423-9c7d-c0e7466b9300",
+    "note": "American technical death metal band",
+    "same_name": 2
+  },
+  "the ghost inside": {
+    "confirmed": true,
+    "country": "US",
+    "id": "6fbd58c3-e9b3-4419-a197-0a0f22baed94",
+    "note": "",
+    "same_name": 1
+  },
+  "the halo effect": {
+    "confirmed": true,
+    "country": "SE",
+    "id": "4e6e78c6-160f-4e2b-8b25-3227a4ec677f",
+    "note": "",
+    "same_name": 1
+  },
+  "threat signal": {
+    "confirmed": true,
+    "country": "CA",
+    "id": "82f84c09-7ebb-4c5f-bbd0-c4cc52bab4cc",
+    "note": "",
+    "same_name": 1
+  },
+  "thrown": {
+    "confirmed": true,
+    "country": "SE",
+    "id": "fd012922-72b2-4aa7-b796-012f2177c5af",
+    "note": "metal/hardcore from Sweden",
+    "same_name": 4
+  },
+  "thy art is murder": {
+    "confirmed": true,
+    "country": "AU",
+    "id": "d846000e-71cf-4eb3-a462-9badab2c3eca",
+    "note": "",
+    "same_name": 1
+  },
+  "trivium": {
+    "confirmed": true,
+    "country": "US",
+    "id": "1f5ff245-2837-4d4a-a609-e93e544478c3",
+    "note": "US Metalcore",
+    "same_name": 1
+  },
+  "wage war": {
+    "confirmed": true,
+    "country": "US",
+    "id": "653f3412-63c8-4bd8-bce1-a33aaf93a837",
+    "note": "",
+    "same_name": 1
+  },
+  "whitechapel": {
+    "confirmed": true,
+    "country": "US",
+    "id": "56ba013c-610e-4d9b-98ed-c2ccff977a9e",
+    "note": "US deathcore band",
+    "same_name": 4
+  },
+  "wurkt": {
+    "confirmed": true,
+    "country": "US",
+    "id": "a636259b-4e23-4dc7-80c6-72c360e1275d",
+    "note": "",
+    "same_name": 1
+  }
+}

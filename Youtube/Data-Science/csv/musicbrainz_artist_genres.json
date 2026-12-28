@@ -591,5 +591,61 @@
     "death metal",
     "deathcore"
   ],
-  "from this point on": []
+  "from this point on": [],
+  "crypt sermon": [
+    "epic doom metal",
+    "doom metal",
+    "heavy metal",
+    "traditional doom metal",
+    "metal"
+  ],
+  "daylight dies": [
+    "death-doom metal",
+    "melodic death metal",
+    "doom metal"
+  ],
+  "saturnus": [
+    "doom metal",
+    "death-doom metal",
+    "metal",
+    "death doom metal"
+  ],
+  "draconian": [
+    "gothic metal",
+    "doom metal",
+    "gothic-doom metal"
+  ],
+  "katatonia": [
+    "doom metal",
+    "gothic metal",
+    "alternative metal",
+    "progressive metal",
+    "death-doom metal",
+    "metal",
+    "death doom metal",
+    "alternative rock",
+    "avant-garde",
+    "hard rock",
+    "progressive rock",
+    "depressive rock"
+  ],
+  "soreption": [
+    "technical death metal",
+    "death metal",
+    "metal",
+    "progressive death metal"
+  ],
+  "summoning the lich": [
+    "deathcore",
+    "melodic death metal",
+    "technical death metal"
+  ],
+  "the faceless": [
+    "technical death metal",
+    "deathcore",
+    "progressive metal",
+    "progressive deathcore",
+    "death metal",
+    "progressive death metal"
+  ]
 }

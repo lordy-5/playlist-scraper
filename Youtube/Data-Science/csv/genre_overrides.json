@@ -12,7 +12,7 @@
   "spite": {"remove": ["black metal"]},
   "insomnium": {"remove": ["neofolk"]},
   "bring me the horizon": {"remove": ["death metal", "pop rock", "electronic"]},
-  "motionless in white": {"remove": ["electronic", "hardcore", "post-hardcore"]},
+  "motionless in white": {"remove": ["electronic", "hardcore", "post-hardcore", "emocore", "screamo"]},
   "currents": {"remove": ["death metal", "deathcore", "heavy metal"]},
   "scar symmetry": {"remove": ["groove metal"]},
   "whitechapel": {"remove": ["alternative metal"]},
@@ -31,6 +31,12 @@
   "periphery": {"remove": ["alternative metal"]},
   "the ghost inside": {"remove": ["post-hardcore"]},
   "alpha wolf": {"remove": ["deathcore"]},
+  "the faceless": {"remove": ["deathcore", "progressive deathcore"]},
+  "katatonia": {"remove": ["avant-garde", "hard rock", "progressive rock"]},
+  "lord of the lost": {"remove": ["medieval metal"]},
+  "annisokay": {"remove": ["emo"]},
   "sylosis": {"add": ["melodic death metal"]},
+  "lamb of god": {"add": ["thrash metal"]},
+  "half me": {"add": ["nu metalcore"]},
   "rise against": {"remove": ["alternative/indie rock"], "add": ["alternative rock"]}
 }
