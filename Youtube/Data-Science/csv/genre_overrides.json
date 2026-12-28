@@ -31,6 +31,8 @@
   "periphery": {"remove": ["alternative metal"]},
   "the ghost inside": {"remove": ["post-hardcore"]},
   "alpha wolf": {"remove": ["deathcore"]},
+  "the faceless": {"remove": ["deathcore", "progressive deathcore"]},
+  "katatonia": {"remove": ["avant-garde", "hard rock", "progressive rock"]},
   "sylosis": {"add": ["melodic death metal"]},
   "rise against": {"remove": ["alternative/indie rock"], "add": ["alternative rock"]}
 }

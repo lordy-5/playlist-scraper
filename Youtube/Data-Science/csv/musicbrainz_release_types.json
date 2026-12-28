@@ -333,6 +333,21 @@
     "title": "Relentless Reckless Forever",
     "type": "Album"
   },
+  "crypt sermon | out of the garden": {
+    "secondary": [],
+    "title": "Out of the Garden",
+    "type": "Album"
+  },
+  "crypt sermon | the ruins of fading light": {
+    "secondary": [],
+    "title": "The Ruins of Fading Light",
+    "type": "Album"
+  },
+  "crypt sermon | the stygian rose": {
+    "secondary": [],
+    "title": "The Stygian Rose",
+    "type": "Album"
+  },
   "crystal lake | crossing nails": {
     "secondary": [],
     "title": "Crossing Nails",
@@ -356,6 +371,16 @@
   "dark tranquillity | fiction": {
     "secondary": [],
     "title": "Fiction",
+    "type": "Album"
+  },
+  "daylight dies | dismantling devotion": {
+    "secondary": [],
+    "title": "Dismantling Devotion",
+    "type": "Album"
+  },
+  "daylight dies | lost to the living": {
+    "secondary": [],
+    "title": "Lost to the Living",
     "type": "Album"
   },
   "decapitated | anticult": {
@@ -412,6 +437,16 @@
     "secondary": [],
     "title": "Too Little Too Late",
     "type": "Single"
+  },
+  "draconian | a rose for the apocalypse": {
+    "secondary": [],
+    "title": "A Rose for the Apocalypse",
+    "type": "Album"
+  },
+  "draconian | sovran": {
+    "secondary": [],
+    "title": "Sovran",
+    "type": "Album"
   },
   "dry kill logic | of vengeance and violence": {
     "secondary": [],
@@ -661,6 +696,31 @@
     "secondary": [],
     "title": "Return to One",
     "type": "Single"
+  },
+  "katatonia | brave murder day": {
+    "secondary": [],
+    "title": "Brave Murder Day",
+    "type": "Album"
+  },
+  "katatonia | last fair deal gone down": {
+    "secondary": [],
+    "title": "Last Fair Deal Gone Down",
+    "type": "Album"
+  },
+  "katatonia | the great cold distance": {
+    "secondary": [],
+    "title": "The Great Cold Distance",
+    "type": "Album"
+  },
+  "katatonia | tonight's decision": {
+    "secondary": [],
+    "title": "Tonight’s Decision",
+    "type": "Album"
+  },
+  "katatonia | viva emptiness": {
+    "secondary": [],
+    "title": "Viva Emptiness",
+    "type": "Album"
   },
   "khemmis | deceiver": {
     "secondary": [],
@@ -1037,6 +1097,11 @@
     "title": "Für immer frei",
     "type": "Album"
   },
+  "saturnus | the storm within": {
+    "secondary": [],
+    "title": "The Storm Within",
+    "type": "Album"
+  },
   "scar symmetry | holographic universe": {
     "secondary": [],
     "title": "Holographic Universe",
@@ -1166,6 +1231,11 @@
     "title": "The Cleansing",
     "type": "Album"
   },
+  "summoning the lich | under the reviled throne": {
+    "secondary": [],
+    "title": "Under the Reviled Throne",
+    "type": "Album"
+  },
   "swallow the sun | hope": {
     "secondary": [],
     "title": "Hope",
@@ -1284,6 +1354,11 @@
   "the dillinger escape plan | one of us is the killer": {
     "secondary": [],
     "title": "One of Us Is the Killer",
+    "type": "Album"
+  },
+  "the faceless | autotheism": {
+    "secondary": [],
+    "title": "Autotheism",
     "type": "Album"
   },
   "the ghost inside | get what you give": {
