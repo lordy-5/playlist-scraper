@@ -223,7 +223,7 @@ filter_by_date(df, start="2026-10-01", column="Added To Playlist")    # added si
 - **Editions:** "Toxicity (Deluxe Edition)" and "Toxicity" count as one album, and so do names that differ only in capitalization. A bracketed suffix with one of the words in `EDITION_WORDS` (deluxe, remaster, anniversary, …) marks an edition. Songs from special editions are listed in their own section.
 - **Top albums and albums per artist:** the `TOP_N` (default 20) albums with the most songs, and the artists with songs from the most different albums.
 - **Cherry-picked or whole albums:** how many albums you take 1, 2, 3, … songs from. Albums with `MANY_SONGS` (default 5) or more songs share one bar.
-- **Release types:** YouTube doesn't say whether a release is an album, an EP or a single, so the notebook takes the first of these that applies:
+- **Release types:** YouTube Music shows whether a release is an album, an EP or a single, but the YouTube Data API doesn't, so the notebook takes the first of these that applies:
   1. a manual entry in `csv/release_overrides.json`;
   2. the type of the artist's release with the same name on [MusicBrainz](#musicbrainz). The notebook finds the artist and fetches their whole discography, usually in two or three requests. Compilations and live albums get their own type. With `LOOKUP_RELEASE_TYPES = False`, only cached releases get a MusicBrainz type;
   3. "EP" in the album name;
