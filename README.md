@@ -1,13 +1,13 @@
 # Playlist-Scraper
 
-Export a YouTube playlist to CSV/JSON, then analyze it with Jupyter notebooks: top artists, first letters of song titles, genres (via MusicBrainz), release dates, song lengths, popularity (views and likes), albums, how the playlist grew and which countries the artists come from.
+Export a YouTube playlist to CSV/JSON, then analyze it with Jupyter notebooks: top artists, first letters of song titles, genres (via MusicBrainz), release dates, song lengths, popularity (views and likes), albums, how the playlist grew, which countries the artists come from, how the genres change over time and differ by country, popularity and song length, and what changed since an older export.
 
 The project has two parts that are connected only by the exported CSV file:
 
 | Part | Folder | What it does |
 |---|---|---|
 | Scraper | `Youtube/Playlist-Scraper/` | Static web page that fetches a playlist through the YouTube Data API v3 and exports it |
-| Analysis | `Youtube/Data-Science/` | Nine pandas/matplotlib notebooks that read the export |
+| Analysis | `Youtube/Data-Science/` | Eleven pandas/matplotlib notebooks that read the export |
 
 ### Note: view counts are often far too low
 
@@ -19,7 +19,7 @@ YouTube creates a separate auto-generated `- Topic` video (an "Art Track") for e
 - a label or distributor uploads its whole catalogue again, for example after a label sale or a new distribution deal, while the old copies stay online, sometimes only in some countries;
 - a label delivers separately per region, for example one copy only for Germany, Austria and Switzerland and another for the rest of the world.
 
-YouTube Music combines all copies of a song into one "plays" count. When you add a song to a playlist, though, it saves **one** copy, usually the newest one available in your country. So a song can show 6M plays in YouTube Music while the video in your playlist has 100K views. In one tested playlist, about 60 of 590 songs were affected.
+YouTube Music combines all copies of a song into one "plays" count. When you add a song to a playlist, though, it saves **one** copy, usually the newest one available in your country. So a song can show 6M plays in YouTube Music while the video in your playlist has 100K views. In one tested playlist, about 70 of 630 songs were affected.
 
 The YouTube Data API has no way to connect these copies or to read YouTube Music's play count. The popularity notebook (`06_popularity.ipynb`) therefore:
 
@@ -27,7 +27,7 @@ The YouTube Data API has no way to connect these copies or to read YouTube Music
 - lists **suspected small copies** to check by hand;
 - uses play counts that you copy from YouTube Music into `csv/view_overrides.json`.
 
-See [Popularity](#popularity-06_popularityipynb) for details. All other notebooks are unaffected.
+See [Popularity](#popularity-06_popularityipynb) for details. The genre trends notebook (`10_genre_trends.ipynb`) treats views the same way, but doesn't list the affected songs. The changes notebook (`11_changes.ipynb`) compares the plain video views of two exports. The other notebooks don't use view counts.
 
 ## 1. Scraper
 
@@ -77,7 +77,7 @@ If you change a file in `js/`, hard-reload the page (Ctrl+Shift+R). Otherwise th
 | `Blocked Regions` | Country codes if the video plays everywhere **except** in these countries, otherwise empty |
 | `Album` | Album the song is from, read from the description of auto-generated `- Topic` videos. Empty for other videos. A single is listed as an album named like the song |
 
-The JSON export contains the same data with camelCase field names (`videoId`, `addedAt`, `durationSeconds`, `views`, `album`, …), plus the thumbnail URL and each video's full `description`. The description is useful for checking a date by hand.
+The JSON export contains the same data except the video link, with camelCase field names (`videoId`, `addedAt`, `durationSeconds`, `views`, `album`, …), plus the thumbnail URL and each video's full `description`. The description is useful for checking a date by hand.
 
 For auto-generated `- Topic` videos, the video length is the track length. Official music videos and fan uploads can include intros or outros, so their length may be a bit longer than the song.
 
@@ -118,7 +118,7 @@ This also installs `ipykernel`, which is enough to run the notebooks in VS Code.
 
 1. Save the CSV export as `Youtube/Data-Science/csv/playlist.csv`.
 2. Open the notebooks with `Youtube/Data-Science/` as the working directory, because all paths are relative (`csv/...`).
-3. Run any notebook. Each one loads `csv/playlist.csv` itself, so they can be run in any order. Deleted and private videos are left out, because YouTube no longer gives their title or artist.
+3. Run any notebook. Each one loads `csv/playlist.csv` itself, so they can be run in any order, except 10: it uses the genre buckets written by 03 and the countries found by 09, so run those first. Deleted and private videos are left out, because YouTube no longer gives their title or artist (11 lists them).
 
 The notebooks:
 
@@ -131,8 +131,10 @@ The notebooks:
 - [07 Albums](#albums-07_albumsipynb)
 - [08 Added to playlist](#added-to-playlist-08_added_to_playlistipynb)
 - [09 Countries](#countries-09_countriesipynb)
+- [10 Genre trends](#genre-trends-10_genre_trendsipynb)
+- [11 Changes and health check](#changes-and-health-check-11_changesipynb)
 
-Notebooks 01–03 and 09 also work with CSVs exported by older versions of the scraper. So does 08, but it skips the sections that need release dates (discovery lag and music age). Notebooks 04–07 need the newer columns (release dates, durations, view counts, regions and albums), so they ask you to re-export if those are missing.
+Notebooks 01–03, 09 and 11 also work with CSVs exported by older versions of the scraper. So do 08 and 10, but they skip the sections whose columns are missing (08: discovery lag and music age, 10: release decades, popularity and song length). Without view counts and regions, 11 skips the view growth and can't find songs that no longer play anywhere. Notebooks 04–07 need the newer columns (release dates, durations, view counts, regions and albums), so they ask you to re-export if those are missing.
 
 ### MusicBrainz
 
@@ -223,7 +225,7 @@ filter_by_date(df, start="2026-10-01", column="Added To Playlist")    # added si
 - **Cherry-picked or whole albums:** how many albums you take 1, 2, 3, … songs from. Albums with `MANY_SONGS` (default 5) or more songs share one bar.
 - **Release types:** YouTube doesn't say whether a release is an album, an EP or a single, so the notebook takes the first of these that applies:
   1. a manual entry in `csv/release_overrides.json`;
-  2. the type of the artist's release with the same name on [MusicBrainz](#musicbrainz). The notebook finds the artist and fetches their whole discography in two or three requests. Compilations and live albums get their own type. With `LOOKUP_RELEASE_TYPES = False`, only cached releases get a MusicBrainz type;
+  2. the type of the artist's release with the same name on [MusicBrainz](#musicbrainz). The notebook finds the artist and fetches their whole discography, usually in two or three requests. Compilations and live albums get their own type. With `LOOKUP_RELEASE_TYPES = False`, only cached releases get a MusicBrainz type;
   3. "EP" in the album name;
   4. a release named like its only song in the playlist counts as a single (it could also be a title track);
   5. everything else counts as an album.
@@ -261,6 +263,28 @@ filter_by_date(df, start="2026-10-01", column="Added To Playlist")    # added si
 - **Top artists per country:** the `ARTISTS_PER_COUNTRY` (default 5) artists with the most songs from each country.
 - **Artists to check:** artists without a country, which are missing from the charts, and artists whose name is shared. The second list links to the MusicBrainz page that was used.
 - **Manual fixes:** `csv/country_overrides.json` maps artist names (without `- Topic`, case doesn't matter) to two-letter country codes. `null` means "no single country": the artist is left out and not looked up.
+
+### Genre trends (`10_genre_trends.ipynb`)
+
+Run [03 Genres](#genres-03_genresipynb) first, and again after a new export or after changing `csv/genre_overrides.json`: this notebook reads the buckets in `csv/genre_buckets/`. It warns if they are older than the playlist or the overrides. The country section also needs the results of [09 Countries](#countries-09_countriesipynb) and is skipped without them.
+
+- **Shares:** a share is the part of the songs that has a genre. Songs can be in several genres, so the shares add up to more than 100%. Genres are known per artist, not per song. `SKIP_GENRES` leaves out "metal (broad)" and "rock (broad)", because they contain nearly every song of a metal or rock playlist. The charts show the `TOP_GENRES` (default 15) most common genres.
+- **Genres by month added:** each column covers `WINDOW_MONTHS` (default 3) months, the month itself and the ones before it, because the shares of single months jump a lot. Columns with fewer than `MIN_ADDED_SONGS` (default 10) songs stay empty. Playlists that cover more than `MAX_COLUMNS` (default 36) months are shown by quarter or year.
+- **What changed:** compares the first half of all songs added with the second half, and lists the genres that changed by at least `MIN_CHANGE` (default 3) percentage points, with the artists behind the change.
+- **Genres by release decade:** the share of each genre per decade, and the median release year per genre. Decades with fewer than `MIN_DECADE_SONGS` (default 5) songs stay empty. With `EXCLUDE_UPLOAD_DATES = True` (default), songs whose release date is only the upload date are left out.
+- **Genres by country:** the share of each genre among the songs from a country, and the genres each country stands out for compared with the whole playlist. Only countries with at least `MIN_COUNTRY_ARTISTS` (default 3) artists are shown, at most `TOP_COUNTRIES` (default 12).
+- **Genres by popularity and length:** the median views and the median song length per genre, with the range of the middle half of the songs. Only genres with at least `MIN_GENRE_SONGS` (default 10) songs are shown. Like in [06 Popularity](#popularity-06_popularityipynb), play counts from `csv/view_overrides.json` replace the views, and regional copies are left out of the views.
+
+### Changes and health check (`11_changes.ipynb`)
+
+- **Older exports:** each run saves a copy of `csv/playlist.csv` in `csv/history/`, named after the date and time of the file, unless the same export is already there. Run the notebook after every new export to build up a history. You can also add older exports yourself, named `YYYY-MM-DD.csv` or `YYYY-MM-DD_HHMM.csv`. The folder is ignored by git.
+- **Which export is compared:** the newest one that is at least `MIN_DAYS_APART` (default 7) days older than the current one, or the oldest one if there is none. Set `COMPARE_WITH = "2026-12-13"` to choose one. Exports that share less than `MIN_SHARED` (default 30%) of their songs with the current one are ignored, because they are probably from another playlist.
+- **View growth:** the `TOP_N` (default 10) songs with the most new views, in total and in percent. The percentages only include songs that had at least `MIN_OLD_VIEWS` (default 10,000) views before. Manual play counts from `csv/view_overrides.json` are not used.
+- **Added, removed and replaced:** a song counts as replaced if its video was removed and another video of the same song was added, for example the album version instead of the single.
+- **Health check:** works without an older export too.
+  - Deleted or private videos. YouTube hides their title, but the notebook shows it if the song is in an older export.
+  - Songs that no longer play in any country, usually pre-release singles that were switched off when the album came out. Add them again from the album.
+  - Songs that are in the playlist more than once.
 
 ## Further Information
 
